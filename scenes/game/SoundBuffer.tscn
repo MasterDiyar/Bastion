@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://1h65vu32hcs2"]
+
+[ext_resource type="Script" uid="uid://c5w3y05eunbdv" path="res://scripts/game/SoundBuffer.cs" id="1_7bt3p"]
+
+[node name="SoundBuffer" type="Node2D" unique_id=502713234]
+script = ExtResource("1_7bt3p")

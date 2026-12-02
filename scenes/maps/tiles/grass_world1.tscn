@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d0wkihg6iivry"]
+
+[ext_resource type="Texture2D" uid="uid://biy63ktbcjhv7" path="res://assets/world/world1.png" id="1_4h0an"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_suam3"]
+texture = ExtResource("1_4h0an")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sdmle"]
+sources/0 = SubResource("TileSetAtlasSource_suam3")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=1692335703]
+tile_set = SubResource("TileSet_sdmle")

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d33olyy5iyf07"]
+
+[ext_resource type="Script" uid="uid://cnmylqajms5vv" path="res://scripts/buildings/Core.cs" id="1_k541r"]
+[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="2_aerss"]
+[ext_resource type="Texture2D" uid="uid://by2yecn00kccr" path="res://assets/buildings/base_a.png" id="2_isyq4"]
+[ext_resource type="Shader" uid="uid://ddrwt2mmcbwbv" path="res://shaders/core_color.gdshader" id="3_7a84g"]
+
+[sub_resource type="Resource" id="Resource_aerss"]
+script = ExtResource("2_aerss")
+BuildingName = "core Mega1"
+BuildingDescription = "starting camp of your colony"
+PopAdd = 40
+EnergyConsumptionRate = 5.0
+EnergyProductionRate = 10.0
+Diode = Color(1, 1, 0.43137255, 1)
+metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_isyq4"]
+size = Vector2(64, 64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aerss"]
+shader = ExtResource("3_7a84g")
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[node name="Core" type="StaticBody2D" unique_id=983005958]
+texture_filter = 3
+input_pickable = true
+script = ExtResource("1_k541r")
+Stats = SubResource("Resource_aerss")
+Diode = Color(1, 1, 0.40392157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1451053672]
+shape = SubResource("RectangleShape2D_isyq4")
+
+[node name="BaseA" type="Sprite2D" parent="." unique_id=1834060608 groups=["base"]]
+material = SubResource("ShaderMaterial_aerss")
+texture = ExtResource("2_isyq4")

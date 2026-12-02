@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhmihhu067ev2"]
+
+[ext_resource type="Script" uid="uid://bbaqolb45pvyy" path="res://scripts/unit/Krip.cs" id="1_xmc8i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sdmle"]
+
+[node name="Krip" type="CharacterBody2D" unique_id=729687787]
+script = ExtResource("1_xmc8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=638121532]
+shape = SubResource("CircleShape2D_sdmle")

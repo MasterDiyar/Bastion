@@ -1,0 +1,22 @@
+using Godot;
+using System;
+
+public partial class Game : Node2D
+{
+    [Export] public CanvasLayer UI;
+    [Export] public Node2D Pausable;
+    [Export] public BuildDescript B_UI;
+    private GameManager game;
+    public override void _Ready()
+    { 
+        game = GameManager.Instance;
+        if (game.Game != null) {
+            QueueFree();
+            return;
+        }
+        
+        game.Game = this;
+        game.Pausable = Pausable;
+        game.UI = UI;
+    }
+}

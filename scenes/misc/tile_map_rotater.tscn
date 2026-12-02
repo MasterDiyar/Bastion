@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blhsnt0yi02k1"]
+
+[ext_resource type="Script" uid="uid://cowkr7syd3x7g" path="res://scripts/misc/TileMapRotater.cs" id="1_bvnjv"]
+
+[node name="TileMapRotater" type="Node" unique_id=1068356648]
+script = ExtResource("1_bvnjv")
