@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ga1m48nxpgrj"]
+
+[ext_resource type="Script" uid="uid://8hkjcaifj856" path="res://scripts/player/MainCam.cs" id="1_tjbgw"]
+
+[node name="MainCam" type="Camera2D" unique_id=261745733]
+script = ExtResource("1_tjbgw")

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://t63sqo12qbk8"]
+
+[ext_resource type="Texture2D" uid="uid://csp1heuhedwjd" path="res://assets/buildings/bashnya.png" id="1_5xswd"]
+[ext_resource type="Script" uid="uid://b07qus47rovjb" path="res://scripts/buildings/BuildingPicker.cs" id="1_spb15"]
+
+[node name="BuildingPicker" type="Control" unique_id=2009437298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_spb15")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1792529359]
+layout_mode = 0
+offset_left = 250.82645
+offset_top = 577.7603
+offset_right = 850.0
+offset_bottom = 649.7603
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=301774681]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("1_5xswd")
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1766540313]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=625255314]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button4" type="Button" parent="HBoxContainer" unique_id=1911855757]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button5" type="Button" parent="HBoxContainer" unique_id=1647133749]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button6" type="Button" parent="HBoxContainer" unique_id=115928505]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button7" type="Button" parent="HBoxContainer" unique_id=1154161433]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button8" type="Button" parent="HBoxContainer" unique_id=917996296]
+layout_mode = 2
+size_flags_horizontal = 3

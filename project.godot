@@ -33,7 +33,8 @@ project/assembly_name="Generations"
 
 folder_colors={
 "res://assets/": "red",
-"res://scripts/": "blue"
+"res://scripts/": "blue",
+"res://shaders/": "gray"
 }
 
 [global_group]
