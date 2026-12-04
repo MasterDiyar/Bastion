@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://daj4pnf8102u5"]
+
+[ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_13rnv"]
+[ext_resource type="Texture2D" uid="uid://csp1heuhedwjd" path="res://assets/buildings/bashnya.png" id="2_7iqil"]
+[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="2_tx3ub"]
+
+[sub_resource type="Resource" id="Resource_frni8"]
+script = ExtResource("2_tx3ub")
+BuildingName = "shooter ss"
+BuildingDescription = "New defeater"
+EnergyConsumptionRate = 5.0
+EnergyProductionRate = 10.0
+Diode = Color(0.6898951, 0, 0.09668071, 1)
+metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[node name="Core" unique_id=983005958 instance=ExtResource("1_13rnv")]
+Stats = SubResource("Resource_frni8")
+
+[node name="Bashnya" type="Sprite2D" parent="." index="2" unique_id=2112692635]
+texture = ExtResource("2_7iqil")
+offset = Vector2(0, -2)
