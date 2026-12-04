@@ -23,6 +23,7 @@ public partial class MainCam : Camera2D
 
     public override void _Ready()
     {
+        GameManager.Instance.AssembleCam(this);
         _targetZoom = Zoom;
     }
 

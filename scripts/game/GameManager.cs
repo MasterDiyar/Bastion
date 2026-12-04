@@ -8,6 +8,7 @@ public partial class GameManager : Node
 	public CanvasLayer UI;
 	public Node2D Pausable;
 	public Game Game;
+	public MainCam Camera;
 	
 	
 	public override void _Ready()
@@ -25,4 +26,12 @@ public partial class GameManager : Node
 	public override void _Process(double delta)
 	{
 	}
+	
+	public void AssembleCam(MainCam camera)
+	{
+		Camera = camera;
+		EmitSignalCameraAssigned(Camera);
+	}
+	
+	[Signal] public delegate void CameraAssignedEventHandler(MainCam camera);
 }

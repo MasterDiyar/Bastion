@@ -7,6 +7,7 @@ public partial class Game : Node2D
     [Export] public Node2D Pausable;
     [Export] public BuildDescript B_UI;
     private GameManager game;
+    public World World;
     public override void _Ready()
     { 
         game = GameManager.Instance;

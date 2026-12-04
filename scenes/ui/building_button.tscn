@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5w8w7b7pthil"]
+
+[ext_resource type="Script" uid="uid://c78raafmh7bbh" path="res://scripts/UI/BuildingButton.cs" id="1_wd8q0"]
+
+[node name="BuildingButton" type="Button" unique_id=654605887]
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 3
+script = ExtResource("1_wd8q0")

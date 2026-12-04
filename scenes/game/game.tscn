@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b45c5vrm2mgfp" path="res://scripts/game/Game.cs" id="1_7h61r"]
 [ext_resource type="PackedScene" uid="uid://c0rvbnxwxe638" path="res://scenes/ui/BuildDescript.tscn" id="2_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://dx51r0ewlfqpk" path="res://scenes/ui/starter.tscn" id="3_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://t63sqo12qbk8" path="res://scenes/ui/building_picker.tscn" id="4_kelw5"]
 
 [node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "B_UI")]
 script = ExtResource("1_7h61r")
@@ -17,3 +18,5 @@ B_UI = NodePath("UI/BuilderUI")
 [node name="BuilderUI" parent="UI" unique_id=409473281 instance=ExtResource("2_0sr1o")]
 
 [node name="Starter" parent="UI" unique_id=310876096 instance=ExtResource("3_0sr1o")]
+
+[node name="BuildingPicker" parent="UI" unique_id=2009437298 instance=ExtResource("4_kelw5")]
