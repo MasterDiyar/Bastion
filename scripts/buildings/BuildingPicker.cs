@@ -46,10 +46,7 @@ public partial class BuildingPicker : Control
         if (Input.IsActionJustPressed("lm"))
         {
             var world = GameManager.Instance.Game?.World;
-            if (world != null)
-            {
-                world.AddBuilding(zaglushka.Building, snappedWorldPos);
-            }
+            world?.AddBuilding(zaglushka.Building, snappedWorldPos);
             isPicking = false;
         }
     }

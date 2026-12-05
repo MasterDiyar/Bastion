@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ch38cyvpcdpt2" path="res://scripts/game/World.cs" id="1_6w65o"]
 [ext_resource type="PackedScene" uid="uid://d0wkihg6iivry" path="res://scenes/maps/tiles/grass_world1.tscn" id="1_pcytr"]
 [ext_resource type="PackedScene" uid="uid://ga1m48nxpgrj" path="res://scenes/player/main_cam.tscn" id="2_bxnbg"]
+[ext_resource type="PackedScene" uid="uid://dhmihhu067ev2" path="res://scenes/units/krip.tscn" id="4_55aix"]
 
 [node name="World" type="Node2D" unique_id=1414498544]
 texture_filter = 3
@@ -13,3 +14,9 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAE
 
 [node name="MainCam" parent="." unique_id=261745733 instance=ExtResource("2_bxnbg")]
 zoom = Vector2(0.25, 0.25)
+
+[node name="Krip" parent="." unique_id=729687787 instance=ExtResource("4_55aix")]
+position = Vector2(342.00003, 233)
+
+[node name="Krip2" parent="." unique_id=1098930920 instance=ExtResource("4_55aix")]
+position = Vector2(117, 340)

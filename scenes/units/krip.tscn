@@ -1,11 +1,33 @@
 [gd_scene format=3 uid="uid://dhmihhu067ev2"]
 
 [ext_resource type="Script" uid="uid://bbaqolb45pvyy" path="res://scripts/unit/Krip.cs" id="1_xmc8i"]
+[ext_resource type="Script" uid="uid://3u6ourt8sqth" path="res://scripts/unit/UnitStats.cs" id="2_ogvc3"]
+[ext_resource type="Texture2D" uid="uid://c6qb0wo4iuek1" path="res://assets/units/spiderast.png" id="3_2r5bl"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sdmle"]
+[sub_resource type="Resource" id="Resource_qgia4"]
+script = ExtResource("2_ogvc3")
+Hp = 50.0
+Damage = 10.0
+Speed = 10.0
+metadata/_custom_type_script = "uid://3u6ourt8sqth"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qpdi7"]
+radius = 14.0
+height = 54.0
 
 [node name="Krip" type="CharacterBody2D" unique_id=729687787]
+texture_filter = 3
 script = ExtResource("1_xmc8i")
+UnitStats = SubResource("Resource_qgia4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=638121532]
-shape = SubResource("CircleShape2D_sdmle")
+shape = SubResource("CapsuleShape2D_qpdi7")
+
+[node name="Spiderast2" type="Sprite2D" parent="." unique_id=1180783159]
+modulate = Color(0, 0, 0, 0.7058824)
+position = Vector2(2, 1)
+texture = ExtResource("3_2r5bl")
+
+[node name="Spiderast" type="Sprite2D" parent="." unique_id=1349350459]
+position = Vector2(0, -1)
+texture = ExtResource("3_2r5bl")

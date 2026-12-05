@@ -1,69 +1,98 @@
 using Godot;
-using System;
-using System.Linq;
 using System.Collections.Generic;
+using Generations.scripts;
 using Generations.scripts.buildings;
 using Generations.scripts.unit;
 
 public partial class Shooter : Building
 {
-	public float Damage, AttackSpeed, Radius, RotationSpeed;
-	[Export] private Area2D shootDistance;
-	[Export] private CollisionShape2D collisionShape2D;
-	List<Unit> _units = [], _clearer = [];
+	[Export] public float Damage, AttackSpeed, Radius = 200f, RotationSpeed = 3.1415f;
+	[Export] protected Area2D shootDistance;
+	[Export] protected CollisionShape2D collisionShape2D;
+	[Export] protected Sprite2D head;
+	[Export] protected Weapon weapon;
+
+	private readonly List<Unit> _units = [];
+	private Unit _currentTarget;
+
 	public override void _Ready()
 	{
 		shootDistance.BodyEntered += OnDistance;
 		shootDistance.BodyExited += OnDistanceLeave;
+		var circ = collisionShape2D.Shape as CircleShape2D;
+		circ.Radius = Radius;
 	}
 
 	private void OnDistance(Node2D body)
 	{
-		if (body is Unit u)
+		if (body is Unit u && !_units.Contains(u))
 			_units.Add(u);
 	}
-	
+
 	private void OnDistanceLeave(Node2D body)
 	{
-		if (body is Unit u)
-			_units.Remove(u);
+		if (body is not Unit u) return;
+		_units.Remove(u);
+		if (_currentTarget == u)
+			_currentTarget = null;
 	}
-	
+
 	public override void _Process(double delta)
 	{
-		if (_units.Count == 0) return;
+		float dt = (float)delta;
+		if (!IsTargetValid(_currentTarget))
+			_currentTarget = FindNearestValidUnit();
 		
-		Unit unit = _units[0];
-		var distA = GetDist(unit);
+		if (_currentTarget == null) return;
 
-		foreach (var u in _units) {
-			if (!IsInstanceValid(u)) {
-				_clearer.Add(u);
+		float targetAngle = (-GlobalPosition+_currentTarget.GlobalPosition).Angle();
+		
+		head.GlobalRotation = Mathf.RotateToward(head.GlobalRotation, targetAngle, RotationSpeed * dt);
+
+		float fireAngle = head != null ? head.GlobalRotation : targetAngle;
+		TryShoot(fireAngle);
+	}
+
+	private bool IsTargetValid(Unit u)
+	{
+		if (u == null || !IsInstanceValid(u) || !u.IsInsideTree())
+			return false;
+
+		if (Radius > 0f && GetDist(u) > Radius)
+			return false;
+
+		return true;
+	}
+
+	private Unit FindNearestValidUnit()
+	{
+		Unit best = null;
+		float bestDist = float.MaxValue;
+
+		for (int i = _units.Count - 1; i >= 0; i--) {
+			var u = _units[i];
+			if (u == null || !IsInstanceValid(u) || !u.IsInsideTree()) {
+				_units.RemoveAt(i);
 				continue;
 			}
-			var distB = GetDist(u);
-			if (!(distB < distA)) continue;
-			distA = distB;
-			unit = u;
-		}
 
-		if (_clearer.Count != 0) {
-			for (int i = _units.Count - 1; i >= 0; i--)
-			{
-				if (!_clearer.Contains(_units[i])) continue;
-				_clearer.Remove(_units[i]);
-				_units.RemoveAt(i);
+			float dist = GetDist(u);
+			if (Radius > 0f && dist > Radius)
+				continue;
+
+			if (dist < bestDist) {
+				bestDist = dist;
+				best = u;
 			}
 		}
 
-		TryShoot(unit);
-
+		return best;
 	}
 
-	public void TryShoot(Unit unit)
+	public void TryShoot(float angle)
 	{
-		
+		weapon.Fire(angle, GlobalPosition, GetParent<Node2D>());
 	}
-	
-	float GetDist(Node2D n) => GlobalPosition.DistanceTo(n.GlobalPosition);
+
+	private float GetDist(Node2D n) => GlobalPosition.DistanceTo(n.GlobalPosition);
 }

@@ -2,10 +2,10 @@
 
 namespace Generations.scripts.unit;
 
-public partial class Unit : CharacterBody2D
+public partial class Unit : CharacterBody2D, IDamagable
 {
     [Export] public UnitStats UnitStats;
-    [Export] public TeamFlag Flag = TeamFlag.Enemies;
+    [Export] public TeamFlag Flag {get;set;} = TeamFlag.Enemies;
     public float Hp;
     public float Damage;
     public float Speed;
@@ -21,6 +21,11 @@ public partial class Unit : CharacterBody2D
     }
 
     public virtual void Attack(float angle)
+    {
+        
+    }
+
+    public virtual void TakeDamage(float damage)
     {
         
     }

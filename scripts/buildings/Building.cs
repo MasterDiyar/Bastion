@@ -1,10 +1,13 @@
-﻿using Godot;
+﻿using Generations.scripts.unit;
+using Godot;
 
 namespace Generations.scripts.buildings;
 
-public partial class Building : StaticBody2D
+public partial class Building : StaticBody2D, IDamagable
 {
     [Export] public BuildingStats Stats;
+    [Export] public TeamFlag Flag{get;set;}
+    [Export] public Buildings BuildingFlag;
 
     [Export] public string BuildingName;
     [Export] public string BuildingDescription;
@@ -14,6 +17,8 @@ public partial class Building : StaticBody2D
     [Export] public float EnergyProductionRate;
     [Export] public Color Diode = Colors.White;
 
+    [Export] public int PopToWork;
+    [Export] public int PopOnWork = 0;
 
     private bool _textSetted = false;
 
@@ -25,7 +30,7 @@ public partial class Building : StaticBody2D
         EnergyProductionRate = Stats.EnergyProductionRate;
         EnergyConsumptionRate = Stats.EnergyConsumptionRate;
         Diode = Stats.Diode;
-        
+        PopToWork = Stats.PopToWork;
         InputPickable = true;
     
         foreach (var child in GetChildren()) {
@@ -54,5 +59,10 @@ public partial class Building : StaticBody2D
     public override void _Process(double delta)
     {
         base._Process(delta);
+    }
+
+    public virtual void TakeDamage(float damage)
+    {
+        
     }
 }

@@ -30,6 +30,7 @@ offset_bottom = 649.7603
 [node name="BuildingButton" parent="HBoxContainer" unique_id=654605887 instance=ExtResource("2_631g5")]
 layout_mode = 2
 icon = ExtResource("1_5xswd")
+Building = 7
 
 [node name="BuildingButton2" parent="HBoxContainer" unique_id=1097971310 instance=ExtResource("2_631g5")]
 layout_mode = 2

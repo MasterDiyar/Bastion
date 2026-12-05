@@ -1,7 +1,7 @@
 ﻿using Godot;
 
 [GlobalClass]
-public partial class UnitStats : CharacterBody2D
+public partial class UnitStats : Resource
 {
     [Export] public float Hp;
     [Export] public float Damage;

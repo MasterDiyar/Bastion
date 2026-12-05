@@ -9,5 +9,8 @@ public partial class BuildingStats : Resource
     [Export] public int PopAdd;
     [Export] public float EnergyConsumptionRate;
     [Export] public float EnergyProductionRate;
+    
+    [Export] public int PopToWork;
+    
     [Export] public Color Diode = Colors.White;
 }

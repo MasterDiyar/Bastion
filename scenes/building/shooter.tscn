@@ -2,20 +2,64 @@
 
 [ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_13rnv"]
 [ext_resource type="Texture2D" uid="uid://csp1heuhedwjd" path="res://assets/buildings/bashnya.png" id="2_7iqil"]
-[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="2_tx3ub"]
+[ext_resource type="Script" uid="uid://c6cc60wkl8dc7" path="res://scripts/buildings/Shooter.cs" id="2_tx3ub"]
+[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="3_j2jdj"]
+[ext_resource type="PackedScene" uid="uid://cakdsyjwbquyu" path="res://scenes/weapons/weapon.tscn" id="4_tx3ub"]
+[ext_resource type="Script" uid="uid://bpmcn1v2d2qkj" path="res://scripts/bullets/BulletResource.cs" id="5_frni8"]
+[ext_resource type="Script" uid="uid://m7gxa8u08byd" path="res://scripts/weapons/WeaponResource.cs" id="7_qgia4"]
+[ext_resource type="PackedScene" uid="uid://dlqhph2vi4p17" path="res://scenes/bullets/deshevka.tscn" id="8_3hsk6"]
 
-[sub_resource type="Resource" id="Resource_frni8"]
-script = ExtResource("2_tx3ub")
-BuildingName = "shooter ss"
-BuildingDescription = "New defeater"
-EnergyConsumptionRate = 5.0
-EnergyProductionRate = 10.0
-Diode = Color(0.6898951, 0, 0.09668071, 1)
+[sub_resource type="Resource" id="Resource_8ysfd"]
+script = ExtResource("3_j2jdj")
+BuildingName = "shooter Corvux"
+BuildingDescription = "shootan kak cockan"
+EnergyConsumptionRate = 20.0
+PopToWork = 3
+Diode = Color(1, 0, 0, 1)
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
 
-[node name="Core" unique_id=983005958 instance=ExtResource("1_13rnv")]
-Stats = SubResource("Resource_frni8")
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sdmle"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -23.051159, 31.999996, -23, 31, -24, 31, -24.001904, 31.999998, -31, 32, -31, 31, -32, 31, -32, 24, -31, 24, -31, 23, -32, 22.973103)
 
-[node name="Bashnya" type="Sprite2D" parent="." index="2" unique_id=2112692635]
+[sub_resource type="CircleShape2D" id="CircleShape2D_sdmle"]
+radius = 198.02272
+
+[sub_resource type="Resource" id="Resource_tx3ub"]
+script = ExtResource("5_frni8")
+InitialSpeed = 40.0
+Damage = 5.0
+metadata/_custom_type_script = "uid://bpmcn1v2d2qkj"
+
+[sub_resource type="Resource" id="Resource_j2jdj"]
+script = ExtResource("7_qgia4")
+metadata/_custom_type_script = "uid://m7gxa8u08byd"
+
+[node name="Core" unique_id=983005958 node_paths=PackedStringArray("shootDistance", "collisionShape2D", "head", "weapon") instance=ExtResource("1_13rnv")]
+script = ExtResource("2_tx3ub")
+Damage = 0.0
+AttackSpeed = 0.0
+Radius = 300.0
+RotationSpeed = 3.1415
+shootDistance = NodePath("Area2D")
+collisionShape2D = NodePath("Area2D/CollisionShape2D")
+head = NodePath("Bashnya")
+weapon = NodePath("Weapon")
+Stats = SubResource("Resource_8ysfd")
+BuildingFlag = 7
+Diode = Color(1, 1, 1, 1)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." index="1" unique_id=1116385591]
+occluder = SubResource("OccluderPolygon2D_sdmle")
+
+[node name="Bashnya" type="Sprite2D" parent="." index="3" unique_id=2112692635]
 texture = ExtResource("2_7iqil")
-offset = Vector2(0, -2)
+
+[node name="Area2D" type="Area2D" parent="." index="4" unique_id=728064215]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0" unique_id=311976568]
+shape = SubResource("CircleShape2D_sdmle")
+
+[node name="Weapon" parent="." index="5" unique_id=966808759 instance=ExtResource("4_tx3ub")]
+BulletResource = SubResource("Resource_tx3ub")
+Resource = SubResource("Resource_j2jdj")
+BulletScene = ExtResource("8_3hsk6")

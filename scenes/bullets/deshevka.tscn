@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dlqhph2vi4p17"]
+
+[ext_resource type="Script" uid="uid://ca778mguw2v13" path="res://scripts/bullets/Bullet.cs" id="1_8daq3"]
+[ext_resource type="Texture2D" uid="uid://lhob1ldi2o6w" path="res://assets/buildings/bullet.png" id="1_qlr6m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sdmle"]
+
+[node name="Bullet" type="Area2D" unique_id=685749491]
+texture_filter = 3
+script = ExtResource("1_8daq3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1888295389]
+shape = SubResource("CircleShape2D_sdmle")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=1167870484]
+texture = ExtResource("1_qlr6m")
