@@ -21,8 +21,7 @@ public partial class BuildingPicker : Control
 
         if (GameManager.Instance.Camera != null)
             _cam = GameManager.Instance.Camera;
-        else
-            GameManager.Instance.CameraAssigned += AssembleCam;
+        else GameManager.Instance.CameraAssigned += AssembleCam;
     }
 
     public void AssembleCam(MainCam camera)

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bwrssvcq48c3h"]
+
+[ext_resource type="Texture2D" uid="uid://7fkslid4o7ay" path="res://assets/world/world1_resource.png" id="1_lfpvg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vv0s1"]
+texture = ExtResource("1_lfpvg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sdmle"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_vv0s1")
+
+[node name="ResourceLayer" type="TileMapLayer" unique_id=1548227537]
+tile_set = SubResource("TileSet_sdmle")

@@ -26,8 +26,9 @@ radius = 198.02272
 
 [sub_resource type="Resource" id="Resource_tx3ub"]
 script = ExtResource("5_frni8")
-InitialSpeed = 40.0
+InitialSpeed = 200.0
 Damage = 5.0
+LifeTime = 5.0
 metadata/_custom_type_script = "uid://bpmcn1v2d2qkj"
 
 [sub_resource type="Resource" id="Resource_j2jdj"]
@@ -38,7 +39,7 @@ metadata/_custom_type_script = "uid://m7gxa8u08byd"
 script = ExtResource("2_tx3ub")
 Damage = 0.0
 AttackSpeed = 0.0
-Radius = 300.0
+Radius = 200.0
 RotationSpeed = 3.1415
 shootDistance = NodePath("Area2D")
 collisionShape2D = NodePath("Area2D/CollisionShape2D")

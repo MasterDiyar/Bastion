@@ -26,8 +26,10 @@ shape = SubResource("CapsuleShape2D_qpdi7")
 [node name="Spiderast2" type="Sprite2D" parent="." unique_id=1180783159]
 modulate = Color(0, 0, 0, 0.7058824)
 position = Vector2(2, 1)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_2r5bl")
 
 [node name="Spiderast" type="Sprite2D" parent="." unique_id=1349350459]
 position = Vector2(0, -1)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_2r5bl")
