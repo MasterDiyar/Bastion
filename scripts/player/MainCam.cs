@@ -49,7 +49,6 @@ public partial class MainCam : Camera2D
     {
         float dt = (float)delta;
 
-        // Перемещение камеры
         var moveI = Input.GetVector("a", "d", "w", "s");
         Position += moveI * dt * CamSpeed;
 

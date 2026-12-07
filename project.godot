@@ -19,6 +19,9 @@ config/icon="res://icon.svg"
 
 SoundBuffer="*uid://1h65vu32hcs2"
 GameManager="*uid://btlorhpo8uh1e"
+ResourceManager="*uid://cybaw22f466vy"
+EnergyManager="*uid://471ynt6rkebm"
+GlobalUpgrades="*uid://cm2qwbeu81rmo"
 
 [display]
 

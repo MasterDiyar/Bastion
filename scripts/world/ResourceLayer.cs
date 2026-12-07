@@ -12,14 +12,10 @@ public partial class ResourceLayer : TileMapLayer
 	public override void _Ready()
 	{
 		GridOfResources.Clear();
-
-		if (Resources == null || Resources.Count == 0)
-			return;
-
-		foreach (Vector2I cell in GetUsedCells())
-		{
+		if (Resources == null || Resources.Count == 0) return;
+		
+		foreach (Vector2I cell in GetUsedCells()) {
 			Vector2I atlasCoords = GetCellAtlasCoords(cell);
-
 			if (Resources.TryGetValue(atlasCoords, out ResourceType resourceType))
 				GridOfResources[cell] = resourceType;
 		}

@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Generations.scripts.buildings;
+using Generations.scripts.world;
 using Godot.Collections;
 
 public partial class World : Node2D
@@ -8,6 +9,7 @@ public partial class World : Node2D
     [Export] public Vector2 CenterPosition = Vector2.Zero;
     [Export] public float CellSize = 64f;
     [Export] public Vector2 GridOffset = new Vector2(32f, 32f);
+    [Export] public ResourceLayer ResourceLayer;
 
     public Dictionary<Vector2I, Buildings> Grid = new Dictionary<Vector2I, Buildings>();
 

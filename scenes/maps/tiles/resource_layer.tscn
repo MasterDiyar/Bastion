@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwrssvcq48c3h"]
 
 [ext_resource type="Texture2D" uid="uid://7fkslid4o7ay" path="res://assets/world/world1_resource.png" id="1_lfpvg"]
+[ext_resource type="Script" uid="uid://scg10ni8ltgn" path="res://scripts/world/ResourceLayer.cs" id="2_vv0s1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vv0s1"]
 texture = ExtResource("1_lfpvg")
@@ -28,3 +29,11 @@ sources/1 = SubResource("TileSetAtlasSource_vv0s1")
 
 [node name="ResourceLayer" type="TileMapLayer" unique_id=1548227537]
 tile_set = SubResource("TileSet_sdmle")
+script = ExtResource("2_vv0s1")
+Resources = Dictionary[Vector2i, int]({
+Vector2i(0, 0): 4,
+Vector2i(0, 1): 3,
+Vector2i(1, 0): 2,
+Vector2i(1, 1): 0,
+Vector2i(2, 0): 2
+})

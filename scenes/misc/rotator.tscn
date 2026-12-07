@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://75skmuiaq7qg"]
+
+[ext_resource type="Script" uid="uid://c4g6r7o2o8dgc" path="res://scripts/misc/Rotator.cs" id="1_blsfv"]
+
+[node name="Rotator" type="Node" unique_id=1727062340]
+script = ExtResource("1_blsfv")

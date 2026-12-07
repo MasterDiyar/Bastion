@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d4nok7pobltgk"]
+
+[ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_2w5ie"]
+[ext_resource type="Script" uid="uid://ck2gj0ncpey83" path="res://scripts/buildings/Miner.cs" id="2_ltqoo"]
+[ext_resource type="Texture2D" uid="uid://cr53iw4508mh3" path="res://assets/buildings/base_drill.png" id="3_ltqoo"]
+[ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="4_1cqhc"]
+[ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="5_ltqoo"]
+
+[node name="Core" unique_id=983005958 instance=ExtResource("1_2w5ie")]
+script = ExtResource("2_ltqoo")
+
+[node name="BaseA" parent="." index="1" unique_id=1834060608]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ltqoo")
+
+[node name="Drill" type="Sprite2D" parent="." index="2" unique_id=2012153370]
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("4_1cqhc")
+
+[node name="Rotator" parent="Drill" index="0" unique_id=1727062340 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("5_ltqoo")]
+node_to_rotate = NodePath("..")

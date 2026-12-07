@@ -7,4 +7,5 @@ public static class StaticBuilding
     public static PackedScene CoreM2;
     public static PackedScene CoreM3; 
     public static PackedScene Corvux =  GD.Load<PackedScene>("res://scenes/building/shooter.tscn");
+    public static PackedScene MinerV1 = GD.Load<PackedScene>("res://scenes/building/miner_v1.tscn");
 }

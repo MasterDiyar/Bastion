@@ -8,7 +8,7 @@
 script = ExtResource("2_ogvc3")
 Hp = 50.0
 Damage = 10.0
-Speed = 10.0
+Speed = 200.0
 metadata/_custom_type_script = "uid://3u6ourt8sqth"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qpdi7"]
