@@ -1,10 +1,23 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using Generations.scripts.game;
+using Generations.scripts.world;
 
 public partial class ResourceManager : Node, IManager
 {
 	public static ResourceManager Instance;
+	
+	public Dictionary<ResourceType, float> Resources = new(){
+		{ ResourceType.Copper, 0}, { ResourceType.Iron, 0},
+		{ ResourceType.Wood, 0}, { ResourceType.Coal , 0},
+		{ ResourceType.Silicon, 0}, { ResourceType.Processors, 0},
+		{ ResourceType.Steel , 0}, { ResourceType.Food, 0}
+	};
+
+	public int HumanCount = 0;
+	public int InWork = 0;
+	
 	public override void _Ready()
 	{
 		if (Instance == null)
@@ -15,8 +28,30 @@ public partial class ResourceManager : Node, IManager
 		}
 	}
 
+	public void AddResource(ResourceType type, float amount)
+	{
+		Resources[type] += amount;
+	}
+
+	public void RemoveResource(ResourceType type, float amount)
+	{
+		Resources[type] -= amount;
+	}
+
+	public bool CanConsumeResource(ResourceType type, float amount) => Resources[type] >= amount;
+	
+
 	public void Reset()
 	{
-		
+		Resources = new Dictionary<ResourceType, float> {
+				{ ResourceType.Copper, 0},
+				{ ResourceType.Iron, 0},
+				{ ResourceType.Wood, 0},
+				{ ResourceType.Coal , 0},
+				{ ResourceType.Silicon, 0},
+				{ ResourceType.Processors, 0},
+				{ ResourceType.Steel , 0},
+				{ ResourceType.Food, 0}
+			};
 	}
 }

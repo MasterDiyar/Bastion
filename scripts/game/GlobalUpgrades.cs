@@ -5,6 +5,15 @@ using Generations.scripts.game;
 public partial class GlobalUpgrades : Node, IManager
 {
 	public static GlobalUpgrades Instance;
+	
+	public float TotalEnergyConsumptionModifier = 1f;
+
+	public float MiningSpeedModifier = 1f;
+	public float ResourceGainModifier = 1f;
+	public float MinerEnergyConsumptionModifier = 1f;
+	
+	
+	
 	public override void _Ready()
 	{
 		if (Instance == null)
@@ -20,4 +29,5 @@ public partial class GlobalUpgrades : Node, IManager
 	{
 		
 	}
+	
 }

@@ -10,8 +10,11 @@ public partial class World : Node2D
     [Export] public float CellSize = 64f;
     [Export] public Vector2 GridOffset = new Vector2(32f, 32f);
     [Export] public ResourceLayer ResourceLayer;
+    
+    [Signal] public delegate void ReCalculateEventHandler(Dictionary<Vector2I, Building> grid);
 
-    public Dictionary<Vector2I, Buildings> Grid = new Dictionary<Vector2I, Buildings>();
+    public Dictionary<Vector2I, Buildings> IdGrid = new Dictionary<Vector2I, Buildings>();
+    public Dictionary<Vector2I, Building> Grid = new Dictionary<Vector2I, Building>();
 
     public override void _Ready()
     {
@@ -41,12 +44,15 @@ public partial class World : Node2D
         if (scene == null)
             return false;
 
-        Grid.Add(indexPos, building);
+        IdGrid.Add(indexPos, building);
 
         Building build = scene.Instantiate<Building>();
         build.Position = CenterPosition + new Vector2(indexPos.X, indexPos.Y) * CellSize;
         AddChild(build);
+        
+        Grid.Add(indexPos, build);
 
+        EmitSignalReCalculate(Grid);
         return true;
     }
 
@@ -58,6 +64,7 @@ public partial class World : Node2D
             Buildings.CoreM2 => StaticBuilding.CoreM2,
             Buildings.CoreM3 => StaticBuilding.CoreM3,
             Buildings.Corvux => StaticBuilding.Corvux,
+            Buildings.MinerV1 => StaticBuilding.MinerV1,
             _ => null
         };
     }

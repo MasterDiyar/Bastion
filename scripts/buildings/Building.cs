@@ -19,7 +19,10 @@ public partial class Building : StaticBody2D, IDamagable
 
     [Export] public int PopToWork;
     [Export] public int PopOnWork = 0;
+    
+    public virtual float TotalEnergyConsumption => EnergyConsumptionRate * GlobalUpgrades.Instance.TotalEnergyConsumptionModifier;
 
+    public bool IsWorking = true;
     private bool _textSetted = false;
 
     public override void _Ready()

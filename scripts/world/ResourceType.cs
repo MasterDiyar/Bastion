@@ -7,5 +7,8 @@ public enum ResourceType
     Wood,
     Coal,
     Silicon,
+    Processors,
+    Steel,
+    Food,
     Null
 }

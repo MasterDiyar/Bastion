@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://b07qus47rovjb" path="res://scripts/buildings/BuildingPicker.cs" id="1_spb15"]
 [ext_resource type="PackedScene" uid="uid://b5w8w7b7pthil" path="res://scenes/ui/building_button.tscn" id="2_631g5"]
 [ext_resource type="Texture2D" uid="uid://by2yecn00kccr" path="res://assets/buildings/base_a.png" id="3_631g5"]
+[ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="4_m3boa"]
+[ext_resource type="Texture2D" uid="uid://cr53iw4508mh3" path="res://assets/buildings/base_drill.png" id="5_q6vo6"]
 
-[node name="BuildingPicker" type="Control" unique_id=2009437298 node_paths=PackedStringArray("zaglushka", "Image", "Inner")]
+[node name="BuildingPicker" type="Control" unique_id=2009437298 node_paths=PackedStringArray("Buttons", "Image", "Inner")]
 texture_filter = 3
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_spb15")
-zaglushka = NodePath("HBoxContainer/BuildingButton")
+Buttons = [NodePath("HBoxContainer/BuildingButton"), NodePath("HBoxContainer/BuildingButton2"), NodePath("HBoxContainer/BuildingButton3")]
 Image = NodePath("TextureRect/TextureRect")
 Inner = NodePath("TextureRect")
 
@@ -34,6 +36,9 @@ Building = 7
 
 [node name="BuildingButton2" parent="HBoxContainer" unique_id=1097971310 instance=ExtResource("2_631g5")]
 layout_mode = 2
+icon = ExtResource("4_m3boa")
+Building = 4
+CoreImage = ExtResource("5_q6vo6")
 
 [node name="BuildingButton3" parent="HBoxContainer" unique_id=1452251964 instance=ExtResource("2_631g5")]
 layout_mode = 2

@@ -1,9 +1,11 @@
 using Godot;
 using System;
+using Generations.scripts.buildings;
 
-public partial class Miner : StaticBody2D
+public partial class Miner : Building
 {
-	
+	public override float TotalEnergyConsumption => base.TotalEnergyConsumption * GlobalUpgrades.Instance.MinerEnergyConsumptionModifier;
+
 	public override void _Ready()
 	{
 	}

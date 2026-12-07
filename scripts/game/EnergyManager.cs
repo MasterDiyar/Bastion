@@ -1,6 +1,8 @@
 using Godot;
 using System;
+using Generations.scripts.buildings;
 using Generations.scripts.game;
+using Godot.Collections;
 
 public partial class EnergyManager : Node, IManager
 {
@@ -32,5 +34,15 @@ public partial class EnergyManager : Node, IManager
 	public override string ToString()
 	{
 		return $"In: {TotalEnergyIn:F1}\nOut: {TotalEnergyOut:F1}\nSaved: {SavedEnergy:F1}";
+	}
+	
+	public void OnRecalculate(Dictionary<Vector2I, Building> buildings)
+	{
+		TotalEnergyIn = 0;
+		TotalEnergyOut = 0;
+		foreach (var building in buildings.Values) {
+			TotalEnergyOut += (building.IsWorking) ? building.TotalEnergyConsumption : 0;
+			TotalEnergyIn += building.EnergyProductionRate; //TODO remake it plz
+		}
 	}
 }
