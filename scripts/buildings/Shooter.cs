@@ -17,6 +17,7 @@ public partial class Shooter : Building
 
 	public override void _Ready()
 	{
+		base._Ready();
 		shootDistance.BodyEntered += OnDistance;
 		shootDistance.BodyExited += OnDistanceLeave;
 		var circ = collisionShape2D.Shape as CircleShape2D;

@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://c3ki742yyrcmx"]
+
+[ext_resource type="Texture2D" uid="uid://ppie5fer3dem" path="res://assets/ui/ui_icons.png" id="1_hj8ew"]
+[ext_resource type="Script" uid="uid://d21sg5ecoaiq7" path="res://scripts/UI/ResouceUi.cs" id="1_lr0bi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdmle"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr0bi"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28mmg"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1yng"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ief2e"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fgnj"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d65lk"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gqx6"]
+atlas = ExtResource("1_hj8ew")
+region = Rect2(0, 224, 32, 32)
+
+[node name="ResouceUI" type="Control" unique_id=907709622 node_paths=PackedStringArray("Coal", "Silicon", "Copper", "Iron", "Processors", "People", "Steel", "Wood")]
+texture_filter = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lr0bi")
+Coal = NodePath("HBoxContainer/Button3")
+Silicon = NodePath("HBoxContainer/Button5")
+Copper = NodePath("HBoxContainer/Button2")
+Iron = NodePath("HBoxContainer/Button")
+Processors = NodePath("HBoxContainer/Button6")
+People = NodePath("HBoxContainer/Button7")
+Steel = NodePath("HBoxContainer/Button8")
+Wood = NodePath("HBoxContainer/Button4")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1346387177]
+modulate = Color(1, 1, 1, 0.7529412)
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+texture = ExtResource("1_hj8ew")
+region_rect = Rect2(32, 0, 32, 16)
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1211306720]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1095781318]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_sdmle")
+flat = true
+alignment = 0
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=265632420]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_lr0bi")
+flat = true
+alignment = 0
+
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=1796677474]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_28mmg")
+flat = true
+alignment = 0
+
+[node name="Button4" type="Button" parent="HBoxContainer" unique_id=977715281]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_m1yng")
+flat = true
+alignment = 0
+
+[node name="Button5" type="Button" parent="HBoxContainer" unique_id=1051876355]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_ief2e")
+flat = true
+alignment = 0
+
+[node name="Button6" type="Button" parent="HBoxContainer" unique_id=277204021]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_6fgnj")
+flat = true
+alignment = 0
+
+[node name="Button7" type="Button" parent="HBoxContainer" unique_id=1372230285]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_d65lk")
+flat = true
+alignment = 0
+
+[node name="Button8" type="Button" parent="HBoxContainer" unique_id=556461533]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "gf"
+icon = SubResource("AtlasTexture_5gqx6")
+flat = true
+alignment = 0
