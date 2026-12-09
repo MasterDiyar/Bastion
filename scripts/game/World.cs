@@ -19,6 +19,7 @@ public partial class World : Node2D
     public override void _Ready()
     {
         GameManager.Instance.Game.World = this;
+        GameManager.Instance.Game.EmitSignal(Game.SignalName.OnEnterWorld);
     }
 
     public Vector2 SnapToGrid(Vector2 worldPos)

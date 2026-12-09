@@ -20,4 +20,8 @@ public partial class Game : Node2D
         game.Pausable = Pausable;
         game.UI = UI;
     }
+
+    [Signal] public delegate void OnEnterWorldEventHandler();
+    
+
 }

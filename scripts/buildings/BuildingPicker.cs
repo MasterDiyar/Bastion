@@ -15,16 +15,26 @@ public partial class BuildingPicker : Control
 
     public override void _Ready()
     {
-        foreach (BuildingButton b in Buttons)
+        foreach (BuildingButton b in Buttons) {
             b.Pressed += () => {
-            isPicking = true;
-            Image.Texture = b.Icon;
-            currentBuilding = b;
-        };
+                isPicking = true;
+                Image.Texture = b.Icon;
+                currentBuilding = b;
+            };
+            
+        }
 
         if (GameManager.Instance.Camera != null)
             _cam = GameManager.Instance.Camera;
         else GameManager.Instance.CameraAssigned += AssembleCam;
+
+
+        CallDeferred(MethodName.LateReady);
+    }
+
+    public void LateReady()
+    {
+        GameManager.Instance.Game.OnEnterWorld += () => Visible = true;
     }
 
     public void AssembleCam(MainCam camera)

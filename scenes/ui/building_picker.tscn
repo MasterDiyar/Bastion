@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_spb15")
-Buttons = [NodePath("HBoxContainer/BuildingButton"), NodePath("HBoxContainer/BuildingButton2"), NodePath("HBoxContainer/BuildingButton3")]
+Buttons = [NodePath("HBoxContainer/BuildingButton1"), NodePath("HBoxContainer/BuildingButton2"), NodePath("HBoxContainer/BuildingButton3"), NodePath("HBoxContainer/BuildingButton4"), NodePath("HBoxContainer/BuildingButton5"), NodePath("HBoxContainer/BuildingButton6"), NodePath("HBoxContainer/BuildingButton7"), NodePath("HBoxContainer/BuildingButton8")]
 Image = NodePath("TextureRect/TextureRect")
 Inner = NodePath("TextureRect")
 
@@ -29,7 +29,7 @@ offset_top = 577.7603
 offset_right = 850.0
 offset_bottom = 649.7603
 
-[node name="BuildingButton" parent="HBoxContainer" unique_id=654605887 instance=ExtResource("2_631g5")]
+[node name="BuildingButton1" parent="HBoxContainer" unique_id=654605887 instance=ExtResource("2_631g5")]
 layout_mode = 2
 icon = ExtResource("1_5xswd")
 Building = 7

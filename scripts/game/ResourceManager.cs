@@ -54,4 +54,18 @@ public partial class ResourceManager : Node, IManager
 				{ ResourceType.Food, 0}
 			};
 	}
+
+	public void AddPeople(int value)
+	{
+		HumanCount += value;
+		EmitSignalHumanChanged(HumanCount, InWork);
+	}
+
+	public void GoToWork(int value)
+	{
+		InWork += value;
+		EmitSignalHumanChanged(HumanCount, InWork);
+	}
+
+	[Signal] public delegate void HumanChangedEventHandler(int total, int at_work);
 }
