@@ -14,6 +14,14 @@ public partial class ResourceManager : Node, IManager
 		{ ResourceType.Silicon, 0}, { ResourceType.Processors, 0},
 		{ ResourceType.Steel , 0}, { ResourceType.Food, 0}
 	};
+	
+	public Dictionary<ResourceType, float> DefaultOutput = new(){
+		{ ResourceType.Copper, 8}, { ResourceType.Iron, 4},
+		{ ResourceType.Wood, 12}, { ResourceType.Coal , 10},
+		{ ResourceType.Silicon, 8}, { ResourceType.Processors, 0},
+		{ ResourceType.Steel , 0}, { ResourceType.Food, 20}
+	};
+
 
 	public int HumanCount = 0;
 	public int InWork = 0;
@@ -31,6 +39,7 @@ public partial class ResourceManager : Node, IManager
 	public void AddResource(ResourceType type, float amount)
 	{
 		Resources[type] += amount;
+		EmitSignalResourceChanged(type, Resources[type]);
 	}
 
 	public void RemoveResource(ResourceType type, float amount)
@@ -53,6 +62,7 @@ public partial class ResourceManager : Node, IManager
 				{ ResourceType.Steel , 0},
 				{ ResourceType.Food, 0}
 			};
+		EmitSignalResourceReset();
 	}
 
 	public void AddPeople(int value)
@@ -68,4 +78,6 @@ public partial class ResourceManager : Node, IManager
 	}
 
 	[Signal] public delegate void HumanChangedEventHandler(int total, int at_work);
+	[Signal] public delegate void ResourceChangedEventHandler(ResourceType type, float amount);
+	[Signal] public delegate void ResourceResetEventHandler();
 }

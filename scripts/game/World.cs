@@ -41,6 +41,11 @@ public partial class World : Node2D
         if (Grid.ContainsKey(indexPos))
             return false;
 
+        if (building == Buildings.MinerV1) {
+            if (!ResourceLayer.GridOfResources.ContainsKey(indexPos))
+                return false;
+        }
+
         PackedScene scene = GetBuildingScene(building);
         if (scene == null)
             return false;

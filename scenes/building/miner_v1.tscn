@@ -1,21 +1,36 @@
 [gd_scene format=3 uid="uid://d4nok7pobltgk"]
 
 [ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_2w5ie"]
+[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="2_1cqhc"]
 [ext_resource type="Script" uid="uid://ck2gj0ncpey83" path="res://scripts/buildings/Miner.cs" id="2_ltqoo"]
 [ext_resource type="Texture2D" uid="uid://cr53iw4508mh3" path="res://assets/buildings/base_drill.png" id="3_ltqoo"]
 [ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="4_1cqhc"]
 [ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="5_ltqoo"]
 
-[node name="Core" unique_id=983005958 instance=ExtResource("1_2w5ie")]
+[sub_resource type="Resource" id="Resource_ltqoo"]
+script = ExtResource("2_1cqhc")
+BuildingName = "miner v1"
+BuildingDescription = "basic miner with diamond surface"
+EnergyConsumptionRate = 40.0
+PopToWork = 3
+metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[node name="Core" unique_id=983005958 node_paths=PackedStringArray("MineTimer") instance=ExtResource("1_2w5ie")]
 script = ExtResource("2_ltqoo")
+MineTimer = NodePath("Timer")
+Stats = SubResource("Resource_ltqoo")
+Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_ltqoo")
 
 [node name="Drill" type="Sprite2D" parent="." index="2" unique_id=2012153370]
-scale = Vector2(0.33, 0.33)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_1cqhc")
 
 [node name="Rotator" parent="Drill" index="0" unique_id=1727062340 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("5_ltqoo")]
 node_to_rotate = NodePath("..")
+RotateSpeed = 2.0
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=874189495]

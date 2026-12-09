@@ -18,10 +18,35 @@ public partial class ResouceUi : Control
 			People.Text = $": {PeopleCount-AtWorkCount}";
 			People.TooltipText = $"Total population: {PeopleCount}\nAt work: {AtWorkCount}";
 		};
+		Manager.ResourceChanged += ChangeItemCount;
+		Manager.ResourceReset += Reset;
 		People.TooltipText = $"Total population: {PeopleCount}\nAt work: {AtWorkCount}";
 		CallDeferred(MethodName.LateReady);
 	}
 
+	private void Reset()
+	{ 
+		CoalCount=0;
+		SiliconCount = 0;
+		CopperCount = 0;
+		IronCount = 0;
+		ProcessorCount = 0;
+		PeopleCount = 0;
+		AtWorkCount = 0;
+		SteelCount = 0;
+		WoodCount = 0;
+		FoodCount=0;
+		Coal.Text = $": {CoalCount}";
+		Silicon.Text = $": {SiliconCount}";
+		Copper.Text = $": {CopperCount}";
+		Iron.Text = $": {IronCount}";
+		Wood.Text = $": {WoodCount}";
+		Food.Text = $": {FoodCount}";
+		Processors.Text = $": {ProcessorCount}";
+		People.Text = $": {PeopleCount}";
+		Steel.Text = $": {SteelCount}";
+	}
+	
 	public void LateReady()
 	{
 		GameManager.Instance.Game.OnEnterWorld += () => Visible = true;
