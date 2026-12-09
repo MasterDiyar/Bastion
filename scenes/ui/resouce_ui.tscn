@@ -39,7 +39,7 @@ region = Rect2(0, 224, 32, 32)
 atlas = ExtResource("1_hj8ew")
 region = Rect2(32, 32, 32, 32)
 
-[node name="ResouceUI" type="Control" unique_id=907709622 node_paths=PackedStringArray("Coal", "Silicon", "Copper", "Iron", "Processors", "People", "Steel", "Wood")]
+[node name="ResouceUI" type="Control" unique_id=907709622 node_paths=PackedStringArray("Coal", "Silicon", "Copper", "Iron", "Processors", "People", "Steel", "Wood", "Food")]
 texture_filter = 3
 layout_mode = 3
 anchors_preset = 15
@@ -57,14 +57,18 @@ Processors = NodePath("HBoxContainer/Button6")
 People = NodePath("HBoxContainer/Button7")
 Steel = NodePath("HBoxContainer/Button8")
 Wood = NodePath("HBoxContainer/Button4")
+Food = NodePath("HBoxContainer/Button9")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1346387177]
 modulate = Color(1, 1, 1, 0.7529412)
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 8.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_right = 147.0
+offset_bottom = 130.0
 grow_horizontal = 2
 texture = ExtResource("1_hj8ew")
 region_rect = Rect2(32, 0, 32, 16)
@@ -73,11 +77,16 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1211306720]
+[node name="HBoxContainer" type="GridContainer" parent="." unique_id=405155350]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.5
+offset_right = 176.5
+offset_bottom = 128.0
 grow_horizontal = 2
+columns = 3
 
 [node name="Button" type="Button" parent="HBoxContainer" unique_id=1095781318]
 layout_mode = 2

@@ -15,6 +15,17 @@ public partial class Shooter : Building
 	private readonly List<Unit> _units = [];
 	private Unit _currentTarget;
 
+	private bool _mayDraw = false;
+
+	public bool MayDraw {
+		get => _mayDraw;
+		set {
+			if (_mayDraw == value) return;
+			_mayDraw = value;
+			QueueRedraw();
+		}
+	}
+
 	public override void _Ready()
 	{
 		base._Ready();
@@ -96,4 +107,21 @@ public partial class Shooter : Building
 	}
 
 	private float GetDist(Node2D n) => GlobalPosition.DistanceTo(n.GlobalPosition);
+
+	public override void OnPress(Viewport viewport, InputEvent @event, int shapeIdx)
+	{
+		base.OnPress(viewport, @event, shapeIdx);
+		MayDraw = true;
+	}
+
+	public override void _Draw()
+	{
+		if (!MayDraw || Radius <= 0f) return;
+
+		Color fillColor = new Color(0.2f, 0.8f, 1.0f, 0.10f);
+		Color lineColor = new Color(0.2f, 0.8f, 1.0f, 0.75f);
+
+		DrawCircle(Vector2.Zero, Radius, fillColor);
+		DrawArc(Vector2.Zero, Radius, 0f, Mathf.Tau, 64, lineColor, 2.0f, true);
+	}
 }

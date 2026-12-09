@@ -18,7 +18,7 @@ public partial class Krip : Unit
 	public override void _PhysicsProcess(double delta)
 	{
 		float dt =  (float)delta;
-		var dist = GlobalPosition - movePos;
+		var dist = movePos-GlobalPosition ;
 		var angle = dist.Angle();
 		
 		if (dist.Length() < AttackRadius) return;

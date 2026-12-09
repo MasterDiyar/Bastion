@@ -46,11 +46,16 @@ public partial class Building : StaticBody2D, IDamagable
 
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
     {
-        if (@event is InputEventMouseButton { Pressed: true })
+        if (@event.IsActionPressed("lm"))
         {
-            _textSetted = true;
-            GameManager.Instance.Game.B_UI.SetText(this);
+            OnPress(viewport, @event, shapeIdx);
         }
+    }
+
+    public virtual void OnPress(Viewport viewport, InputEvent @event, int shapeIdx)
+    {
+        _textSetted = true;
+        GameManager.Instance.Game.B_UI.SetText(this);
     }
 
     public override void _MouseExit()
