@@ -13,7 +13,29 @@ BuildingName = "miner v1"
 BuildingDescription = "basic miner with diamond surface"
 EnergyConsumptionRate = 40.0
 PopToWork = 3
+Diode = Color(1, 0.34509805, 0.09411765, 1)
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[sub_resource type="Shader" id="Shader_13o3g"]
+code = "shader_type canvas_item;
+
+uniform vec4 color : source_color;
+
+void fragment() {
+	
+	if (COLOR == vec4(1,1,1,1) )
+		COLOR = color;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n2w65"]
+shader = SubResource("Shader_13o3g")
+shader_parameter/color = Color(0, 0, 0, 1)
 
 [node name="Core" unique_id=983005958 node_paths=PackedStringArray("MineTimer") instance=ExtResource("1_2w5ie")]
 script = ExtResource("2_ltqoo")
@@ -22,6 +44,7 @@ Stats = SubResource("Resource_ltqoo")
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]
+material = SubResource("ShaderMaterial_n2w65")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_ltqoo")
 

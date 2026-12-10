@@ -11,6 +11,7 @@ public partial class Shooter : Building
 	[Export] protected CollisionShape2D collisionShape2D;
 	[Export] protected Sprite2D head;
 	[Export] protected Weapon weapon;
+	[Export] public Node2D ShootPointSpawn;
 
 	private readonly List<Unit> _units = [];
 	private Unit _currentTarget;
@@ -55,13 +56,18 @@ public partial class Shooter : Building
 		if (!IsTargetValid(_currentTarget))
 			_currentTarget = FindNearestValidUnit();
 		
-		if (_currentTarget == null) return;
+		if (_currentTarget == null) {
+			head.Offset = Vector2.Zero;
+			return;
+		}
 
 		float targetAngle = (-GlobalPosition+_currentTarget.GlobalPosition).Angle();
-		
 		head.GlobalRotation = Mathf.RotateToward(head.GlobalRotation, targetAngle, RotationSpeed * dt);
-
 		float fireAngle = head != null ? head.GlobalRotation : targetAngle;
+		
+		if (head.Offset.X < 0) head.Offset += Vector2.Right*3*dt;
+		else if (head.Offset.X > 0) head.Offset = Vector2.Zero;
+		
 		TryShoot(fireAngle);
 	}
 
@@ -103,7 +109,10 @@ public partial class Shooter : Building
 
 	public void TryShoot(float angle)
 	{
-		weapon.Fire(angle, GlobalPosition, GetParent<Node2D>());
+		if (weapon.CanFire) {
+			head.Offset = Vector2.Left * 3;
+		}
+		weapon.Fire(angle, ShootPointSpawn.GlobalPosition, GetParent<Node2D>());
 	}
 
 	private float GetDist(Node2D n) => GlobalPosition.DistanceTo(n.GlobalPosition);
@@ -124,4 +133,5 @@ public partial class Shooter : Building
 		DrawCircle(Vector2.Zero, Radius, fillColor);
 		DrawArc(Vector2.Zero, Radius, 0f, Mathf.Tau, 64, lineColor, 2.0f, true);
 	}
+	
 }

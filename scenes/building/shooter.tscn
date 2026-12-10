@@ -21,6 +21,27 @@ metadata/_custom_type_script = "uid://cvj6g50cchk38"
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sdmle"]
 polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -23.051159, 31.999996, -23, 31, -24, 31, -24.001904, 31.999998, -31, 32, -31, 31, -32, 31, -32, 24, -31, 24, -31, 23, -32, 22.973103)
 
+[sub_resource type="Shader" id="Shader_qgia4"]
+code = "shader_type canvas_item;
+
+uniform vec4 color : source_color;
+
+void fragment() {
+	
+	if (COLOR == vec4(1,1,1,1) )
+		COLOR = color;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kh7ey"]
+shader = SubResource("Shader_qgia4")
+shader_parameter/color = Color(0, 0, 0, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_sdmle"]
 radius = 206.0
 
@@ -34,9 +55,10 @@ metadata/_custom_type_script = "uid://bpmcn1v2d2qkj"
 
 [sub_resource type="Resource" id="Resource_j2jdj"]
 script = ExtResource("7_qgia4")
+Damage = 5.0
 metadata/_custom_type_script = "uid://m7gxa8u08byd"
 
-[node name="Core" unique_id=983005958 node_paths=PackedStringArray("shootDistance", "collisionShape2D", "head", "weapon") instance=ExtResource("1_13rnv")]
+[node name="Core" unique_id=983005958 node_paths=PackedStringArray("shootDistance", "collisionShape2D", "head", "weapon", "ShootPointSpawn") instance=ExtResource("1_13rnv")]
 script = ExtResource("2_tx3ub")
 Damage = 0.0
 AttackSpeed = 0.0
@@ -46,6 +68,7 @@ shootDistance = NodePath("Area2D")
 collisionShape2D = NodePath("Area2D/CollisionShape2D")
 head = NodePath("Bashnya")
 weapon = NodePath("Weapon")
+ShootPointSpawn = NodePath("Bashnya/Marker2D")
 Stats = SubResource("Resource_8ysfd")
 BuildingFlag = 7
 Diode = Color(1, 1, 1, 1)
@@ -53,8 +76,14 @@ Diode = Color(1, 1, 1, 1)
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." index="1" unique_id=1116385591]
 occluder = SubResource("OccluderPolygon2D_sdmle")
 
+[node name="BaseA" parent="." index="2" unique_id=1834060608]
+material = SubResource("ShaderMaterial_kh7ey")
+
 [node name="Bashnya" type="Sprite2D" parent="." index="3" unique_id=2112692635]
 texture = ExtResource("2_7iqil")
+
+[node name="Marker2D" type="Marker2D" parent="Bashnya" index="0" unique_id=123070729]
+position = Vector2(27, -2)
 
 [node name="Area2D" type="Area2D" parent="." index="4" unique_id=728064215]
 

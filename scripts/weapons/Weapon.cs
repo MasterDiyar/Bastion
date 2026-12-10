@@ -11,6 +11,7 @@ public partial class Weapon : Node2D
     [Export] public PackedScene BulletScene;
     public Timer AttackTimer;
     protected bool isShooted = false;
+    public bool CanFire => !isShooted;
     
     public override void _Ready()
     {

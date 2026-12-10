@@ -23,7 +23,17 @@ public partial class Krip : Unit
 		
 		if (dist.Length() < AttackRadius) return;
 		Velocity = Vector2.FromAngle(angle) * Speed * dt;
+		Rotation = angle;
 
 		MoveAndSlide();
+	}
+
+	public override void TakeDamage(float damage)
+	{
+		Hp -= damage;
+		if (Hp <= 0)
+		{
+			QueueFree();
+		}
 	}
 }
