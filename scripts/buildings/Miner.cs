@@ -34,7 +34,9 @@ public partial class Miner : Building
 
 	private void OnTimeout()
 	{
-		var count = _count *  GlobalUpgrades.Instance.ResourceGainModifier;
+		if (PowerSatisfaction <= 0.01f) return;
+
+		var count = _count * GlobalUpgrades.Instance.ResourceGainModifier * PowerSatisfaction;
 		_manager.AddResource(Type, count);
 	}
 }

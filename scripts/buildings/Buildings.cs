@@ -9,6 +9,9 @@ public enum Buildings
     MinerV1,
     MinerV2,
     DeepMiner,
+    Furnace,
+    SmallBattery,
+    HugeBattery,
     Corvux, // shooting 
      
 }

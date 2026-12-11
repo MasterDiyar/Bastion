@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dx51r0ewlfqpk" path="res://scenes/ui/starter.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://t63sqo12qbk8" path="res://scenes/ui/building_picker.tscn" id="4_kelw5"]
 [ext_resource type="PackedScene" uid="uid://c3ki742yyrcmx" path="res://scenes/ui/resouce_ui.tscn" id="5_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://ddmbep4wupbv4" path="res://scenes/ui/energy_ui.tscn" id="6_5i0tg"]
 
 [node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "B_UI")]
 script = ExtResource("1_7h61r")
@@ -25,3 +26,8 @@ visible = false
 
 [node name="ResouceUI" parent="UI" unique_id=907709622 instance=ExtResource("5_lfrn8")]
 visible = false
+
+[node name="EnergyUI" parent="UI" unique_id=867845287 instance=ExtResource("6_5i0tg")]
+visible = false
+offset_left = 1106.0
+offset_right = 1295.0

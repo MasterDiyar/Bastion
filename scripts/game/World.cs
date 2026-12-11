@@ -71,6 +71,7 @@ public partial class World : Node2D
             Buildings.CoreM3 => StaticBuilding.CoreM3,
             Buildings.Corvux => StaticBuilding.Corvux,
             Buildings.MinerV1 => StaticBuilding.MinerV1,
+            Buildings.Furnace => StaticBuilding.Furnace,
             _ => null
         };
     }

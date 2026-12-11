@@ -21,6 +21,13 @@ public partial class Building : StaticBody2D, IDamagable
     [Export] public int PopOnWork = 0;
     
     public virtual float TotalEnergyConsumption => EnergyConsumptionRate * GlobalUpgrades.Instance.TotalEnergyConsumptionModifier;
+    
+    /// <summary>Сколько энергии в секунду здание хочет прямо сейчас. Менеджер читает это каждый тик.</summary>
+    public virtual float EnergyDemand => IsWorking ? TotalEnergyConsumption : 0f;
+
+    /// <summary>0..1 — сколько энергии реально получило здание. Выставляет EnergyManager.</summary>
+    public float PowerSatisfaction { get; set; } = 1f;
+    public bool IsPowered => PowerSatisfaction > 0.999f;
 
     public bool IsWorking = true;
     private bool _textSetted = false;
@@ -42,6 +49,12 @@ public partial class Building : StaticBody2D, IDamagable
                 s.SetShaderParameter("color", Diode);
 
         }
+        EnergyManager.Instance?.Register(this);
+    }
+    
+    public override void _ExitTree()
+    {
+        EnergyManager.Instance?.Unregister(this);
     }
 
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)

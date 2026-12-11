@@ -14,7 +14,7 @@ public partial class SoundBuffer : Node2D
 	
 	public static SoundBuffer Instance;
 	
-	public override void _Ready()
+	public override void _EnterTree()
 	{
 		if (Instance != null && Instance != this) {
 			QueueFree();

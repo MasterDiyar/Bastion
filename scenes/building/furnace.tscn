@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b43sfyi0ji42b"]
+
+[ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_bd2uk"]
+[ext_resource type="Script" uid="uid://hy5iqsrjlcki" path="res://scripts/buildings/Furnace.cs" id="2_cp650"]
+[ext_resource type="Texture2D" uid="uid://dgrmfb08xkh1x" path="res://assets/buildings/furnace_top.png" id="3_cp650"]
+[ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="3_qoea5"]
+
+[sub_resource type="Resource" id="Resource_bdhmt"]
+script = ExtResource("3_qoea5")
+BuildingName = "Furnace"
+BuildingDescription = "pechka"
+EnergyConsumptionRate = 10.0
+EnergyProductionRate = 50.0
+metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[node name="Furnace" unique_id=983005958 instance=ExtResource("1_bd2uk")]
+script = ExtResource("2_cp650")
+MaxPower = 50.0
+CoalBurnTime = 10.0
+WoodBurnTime = 4.0
+WoodPowerMultiplier = 0.6
+Stats = SubResource("Resource_bdhmt")
+Diode = Color(1, 1, 1, 1)
+
+[node name="FurnaceTop" type="Sprite2D" parent="." index="2" unique_id=315471942]
+texture = ExtResource("3_cp650")

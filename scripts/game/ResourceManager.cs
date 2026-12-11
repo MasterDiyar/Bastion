@@ -26,7 +26,7 @@ public partial class ResourceManager : Node, IManager
 	public int HumanCount = 0;
 	public int InWork = 0;
 	
-	public override void _Ready()
+	public override void _EnterTree()
 	{
 		if (Instance == null)
 			Instance = this;

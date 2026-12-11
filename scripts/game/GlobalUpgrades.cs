@@ -14,7 +14,7 @@ public partial class GlobalUpgrades : Node, IManager
 	
 	
 	
-	public override void _Ready()
+	public override void _EnterTree()
 	{
 		if (Instance == null)
 			Instance = this;

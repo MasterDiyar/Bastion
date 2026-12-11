@@ -11,7 +11,7 @@ public partial class GameManager : Node
 	public MainCam Camera;
 	
 	
-	public override void _Ready()
+	public override void _EnterTree()
 	{
 		if (Instance != null) {
 			QueueFree();

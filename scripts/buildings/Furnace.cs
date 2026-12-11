@@ -1,24 +1,71 @@
 using Godot;
-using System;
 using Generations.scripts.buildings;
+using Generations.scripts.world;
 
-public partial class Furnace : Building, IEnergy
+public partial class Furnace : Building, IEnergyProducer
 {
-	[Export] public float CapacityEnergy { get; set; } = 1000;
-	[Export] public float StoredEnergy { get; set; } = 0;
-	public float Min = 0.5f, Max = 2.5f; 
-	public float MinLock = 0.5f, MaxLock = 2.5f;
-	public float CurrentEnergy = 1;
+	[Export] public float MaxPower = 50f;              
+	[Export] public float CoalBurnTime = 10f;         
+	[Export] public float WoodBurnTime = 4f;           
+	[Export] public float WoodPowerMultiplier = 0.6f;  
+
+	public bool Dispatchable => true;
+
+	/// <summary>Чем сейчас топим (Null — не горит).</summary>
+	public ResourceType CurrentFuel { get; private set; } = ResourceType.Null;
+	public bool IsBurning => _burnLeft > 0;
+
+	private float _burnLeft; 
+
 	public override void _Ready()
 	{
-		EnergyManager.Instance.OnDefecit += Extra;
+		base._Ready(); // раньше не вызывался: Stats не загружались, здание не регистрировалось
 	}
 
-	private void Extra()
+	public float Produce(float requested, float delta)
 	{
-		CurrentEnergy += .1f;
-		if (CurrentEnergy > MaxLock) {
-			CurrentEnergy = MaxLock;
+		if (requested <= 0) return 0;
+
+		float produced = 0;
+		float timeLeft = delta;
+
+		while (timeLeft > 0 && produced < requested) {
+			if (_burnLeft <= 0 && !TryRefuel())
+				break;
+
+			float power = MaxPower * (CurrentFuel == ResourceType.Wood ? WoodPowerMultiplier : 1f);
+			if (power <= 0) break;
+
+			float t = Mathf.Min(timeLeft, Mathf.Min(_burnLeft, (requested - produced) / power));
+			produced += power * t;
+			_burnLeft -= t;
+			timeLeft -= t;
 		}
+
+		return produced;
+	}
+
+	/// <summary>Сначала уголь, если его нет — дерево.</summary>
+	private bool TryRefuel()
+	{
+		var rm = ResourceManager.Instance;
+
+		if (rm.CanConsumeResource(ResourceType.Coal, 1)) {
+			rm.RemoveResource(ResourceType.Coal, 1);
+			CurrentFuel = ResourceType.Coal;
+			_burnLeft += CoalBurnTime;
+			return true;
+		}
+
+		if (rm.CanConsumeResource(ResourceType.Wood, 1)) {
+			rm.RemoveResource(ResourceType.Wood, 1);
+			CurrentFuel = ResourceType.Wood;
+			_burnLeft += WoodBurnTime;
+			return true;
+		}
+
+		CurrentFuel = ResourceType.Null;
+		_burnLeft = 0;
+		return false;
 	}
 }
