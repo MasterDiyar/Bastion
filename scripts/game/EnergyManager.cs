@@ -10,6 +10,8 @@ public partial class EnergyManager : Node, IManager
 	public float TotalEnergyIn = 0;
 	public float TotalEnergyOut = 0;
 	public float SavedEnergy = 0;
+	public float MaxStorageEnergy = 0;
+	public bool Proficit => TotalEnergyIn - TotalEnergyOut > 0;
 	public override void _Ready()
 	{
 		if (Instance != null)
@@ -24,6 +26,15 @@ public partial class EnergyManager : Node, IManager
 
 	public override void _Process(double delta)
 	{
+		SavedEnergy += TotalEnergyIn -  TotalEnergyOut;
+		if (!Proficit) {
+			EmitSignalOnDefecit();
+		} 
+		if (SavedEnergy > MaxStorageEnergy) SavedEnergy = MaxStorageEnergy;
+		else if (SavedEnergy < 0) {
+			SavedEnergy = 0;
+		}
+		
 	}
 
 	public void Reset()
@@ -45,4 +56,6 @@ public partial class EnergyManager : Node, IManager
 			TotalEnergyIn += building.EnergyProductionRate; //TODO remake it plz
 		}
 	}
+	
+	[Signal] public delegate void OnDefecitEventHandler();
 }
