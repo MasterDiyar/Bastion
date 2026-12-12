@@ -72,6 +72,7 @@ public partial class World : Node2D
             Buildings.Corvux => StaticBuilding.Corvux,
             Buildings.MinerV1 => StaticBuilding.MinerV1,
             Buildings.Furnace => StaticBuilding.Furnace,
+            Buildings.SmallBattery => StaticBuilding.Battery,
             _ => null
         };
     }

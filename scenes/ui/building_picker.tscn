@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="4_m3boa"]
 [ext_resource type="Texture2D" uid="uid://cr53iw4508mh3" path="res://assets/buildings/base_drill.png" id="5_q6vo6"]
 [ext_resource type="Texture2D" uid="uid://dgrmfb08xkh1x" path="res://assets/buildings/furnace_top.png" id="6_q6vo6"]
+[ext_resource type="Texture2D" uid="uid://blgvae7pnlqdd" path="res://assets/buildings/battary.png" id="7_0tggy"]
 
 [node name="BuildingPicker" type="Control" unique_id=2009437298 node_paths=PackedStringArray("Buttons", "Image", "Inner")]
 texture_filter = 3
@@ -54,6 +55,8 @@ Building = 7
 
 [node name="BuildingButton4" parent="HBoxContainer" unique_id=891587422 instance=ExtResource("2_631g5")]
 layout_mode = 2
+Building = 8
+CoreImage = ExtResource("7_0tggy")
 
 [node name="BuildingButton5" parent="HBoxContainer" unique_id=1557225838 instance=ExtResource("2_631g5")]
 layout_mode = 2

@@ -9,4 +9,5 @@ public static class StaticBuilding
     public static PackedScene Corvux =  GD.Load<PackedScene>("res://scenes/building/shooter.tscn");
     public static PackedScene MinerV1 = GD.Load<PackedScene>("res://scenes/building/miner_v1.tscn");
     public static PackedScene Furnace = GD.Load<PackedScene>("res://scenes/building/furnace.tscn");
+    public static PackedScene Battery = GD.Load<PackedScene>("res://scenes/building/battary.tscn");
 }
