@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://hy5iqsrjlcki" path="res://scripts/buildings/Furnace.cs" id="2_cp650"]
 [ext_resource type="Texture2D" uid="uid://dgrmfb08xkh1x" path="res://assets/buildings/furnace_top.png" id="3_cp650"]
 [ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="3_qoea5"]
+[ext_resource type="Texture2D" uid="uid://pax3h6km63su" path="res://assets/particles/white_particles.png" id="5_o3jvm"]
 
 [sub_resource type="Resource" id="Resource_bdhmt"]
 script = ExtResource("3_qoea5")
@@ -13,14 +14,48 @@ EnergyConsumptionRate = 10.0
 EnergyProductionRate = 50.0
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
 
-[node name="Furnace" unique_id=983005958 instance=ExtResource("1_bd2uk")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdmle"]
+atlas = ExtResource("5_o3jvm")
+region = Rect2(17, 49, 50, 50)
+
+[sub_resource type="Curve" id="Curve_tvc2c"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.8314607), 0.0, 3.8997412, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_grgi1"]
+colors = PackedColorArray(1, 1, 1, 1, 0.78431374, 0.78431374, 0.78431374, 0)
+
+[sub_resource type="Gradient" id="Gradient_ckvpb"]
+colors = PackedColorArray(0.40832946, 0.40832946, 0.40832946, 1, 0.5931336, 0.59313357, 0.59313357, 1)
+
+[node name="Furnace" unique_id=983005958 node_paths=PackedStringArray("smokeParticles2D") instance=ExtResource("1_bd2uk")]
 script = ExtResource("2_cp650")
 MaxPower = 50.0
 CoalBurnTime = 10.0
 WoodBurnTime = 4.0
 WoodPowerMultiplier = 0.6
+smokeParticles2D = NodePath("CPUParticles2D")
 Stats = SubResource("Resource_bdhmt")
 Diode = Color(1, 1, 1, 1)
 
 [node name="FurnaceTop" type="Sprite2D" parent="." index="2" unique_id=315471942]
 texture = ExtResource("3_cp650")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="3" unique_id=1324364770]
+z_index = 2
+texture_filter = 2
+position = Vector2(11, -11)
+emitting = false
+amount = 16
+texture = SubResource("AtlasTexture_sdmle")
+lifetime = 2.0
+direction = Vector2(-0.5, 0.3)
+spread = 37.87
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+scale_amount_min = 0.12
+scale_amount_curve = SubResource("Curve_tvc2c")
+color_ramp = SubResource("Gradient_grgi1")
+color_initial_ramp = SubResource("Gradient_ckvpb")

@@ -9,6 +9,7 @@ public partial class Furnace : Building, IEnergyProducer
 	[Export] public float WoodBurnTime = 4f;           
 	[Export] public float WoodPowerMultiplier = 0.6f;  
 
+	[Export] public CpuParticles2D smokeParticles2D;
 	public bool Dispatchable => true;
 
 	/// <summary>Чем сейчас топим (Null — не горит).</summary>
@@ -25,14 +26,17 @@ public partial class Furnace : Building, IEnergyProducer
 	public float Produce(float requested, float delta)
 	{
 		if (requested <= 0) return 0;
-
+		
 		float produced = 0;
 		float timeLeft = delta;
 
 		while (timeLeft > 0 && produced < requested) {
 			if (_burnLeft <= 0 && !TryRefuel())
+			{
+				smokeParticles2D.Emitting = false;
 				break;
-
+			}
+			smokeParticles2D.Emitting = true;
 			float power = MaxPower * (CurrentFuel == ResourceType.Wood ? WoodPowerMultiplier : 1f);
 			if (power <= 0) break;
 
