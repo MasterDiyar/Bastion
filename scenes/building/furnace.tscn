@@ -14,7 +14,29 @@ BuildingName = "Furnace"
 BuildingDescription = "pechka"
 EnergyConsumptionRate = 10.0
 EnergyProductionRate = 50.0
+Diode = Color(0.47843137, 0.5294118, 0.14117648, 1)
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
+
+[sub_resource type="Shader" id="Shader_5hnkk"]
+code = "shader_type canvas_item;
+
+uniform vec4 color : source_color;
+
+void fragment() {
+	
+	if (COLOR == vec4(1,1,1,1) )
+		COLOR = color;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hsub"]
+shader = SubResource("Shader_5hnkk")
+shader_parameter/color = Color(0.47843137, 0.5294118, 0.14117648, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdmle"]
 atlas = ExtResource("5_o3jvm")
@@ -43,6 +65,7 @@ Stats = SubResource("Resource_bdhmt")
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]
+material = SubResource("ShaderMaterial_6hsub")
 texture = ExtResource("4_k52hi")
 
 [node name="FurnaceTop" type="Sprite2D" parent="." index="2" unique_id=315471942]
