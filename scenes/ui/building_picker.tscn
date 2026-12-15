@@ -55,8 +55,8 @@ Building = 7
 
 [node name="BuildingButton4" parent="HBoxContainer" unique_id=891587422 instance=ExtResource("2_631g5")]
 layout_mode = 2
+icon = ExtResource("7_0tggy")
 Building = 8
-CoreImage = ExtResource("7_0tggy")
 
 [node name="BuildingButton5" parent="HBoxContainer" unique_id=1557225838 instance=ExtResource("2_631g5")]
 layout_mode = 2

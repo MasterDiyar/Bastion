@@ -5,9 +5,10 @@ using Generations.scripts.world;
 public partial class Furnace : Building, IEnergyProducer
 {
 	[Export] public float MaxPower = 50f;              
-	[Export] public float CoalBurnTime = 10f;         
-	[Export] public float WoodBurnTime = 4f;           
+	[Export] public float CoalBurnTime = 5f;         
+	[Export] public float WoodBurnTime = 2f;           
 	[Export] public float WoodPowerMultiplier = 0.6f;  
+	[Export] public Sprite2D heatTexture;
 
 	[Export] public CpuParticles2D smokeParticles2D;
 	public bool Dispatchable => true;
@@ -34,8 +35,11 @@ public partial class Furnace : Building, IEnergyProducer
 			if (_burnLeft <= 0 && !TryRefuel())
 			{
 				smokeParticles2D.Emitting = false;
+				heatTexture.Modulate -= new Color(0, 0, 0f, 0.1f);
 				break;
+				
 			}
+			if (heatTexture.Modulate.A < 1) heatTexture.Modulate += new Color(0.0f, 0.0f, 0.0f, 0.1f);
 			smokeParticles2D.Emitting = true;
 			float power = MaxPower * (CurrentFuel == ResourceType.Wood ? WoodPowerMultiplier : 1f);
 			if (power <= 0) break;
