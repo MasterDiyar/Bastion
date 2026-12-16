@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://6xxc71ms0888"]
+
+[ext_resource type="Script" uid="uid://dr0lf8778eon4" path="res://scripts/game/Heated.cs" id="1_cikvf"]
+
+[node name="Heated" type="Node2D" unique_id=1750792977]
+script = ExtResource("1_cikvf")

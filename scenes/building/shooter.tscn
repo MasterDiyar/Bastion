@@ -71,7 +71,7 @@ head = NodePath("Bashnya")
 weapon = NodePath("Weapon")
 ShootPointSpawn = NodePath("Bashnya/Marker2D")
 Stats = SubResource("Resource_8ysfd")
-BuildingFlag = 7
+BuildingFlag = 10
 Diode = Color(1, 1, 1, 1)
 
 [node name="Area2D" type="Area2D" parent="." index="1" unique_id=728064215]

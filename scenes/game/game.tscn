@@ -6,12 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://t63sqo12qbk8" path="res://scenes/ui/building_picker.tscn" id="4_kelw5"]
 [ext_resource type="PackedScene" uid="uid://c3ki742yyrcmx" path="res://scenes/ui/resouce_ui.tscn" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://ddmbep4wupbv4" path="res://scenes/ui/energy_ui.tscn" id="6_5i0tg"]
+[ext_resource type="PackedScene" uid="uid://cltsokqyspwhk" path="res://scenes/ui/upgrade_ui.tscn" id="7_bdhmt"]
 
-[node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "B_UI")]
+[node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "B_UI", "U_UI")]
 script = ExtResource("1_7h61r")
 UI = NodePath("UI")
 Pausable = NodePath("Pausable")
 B_UI = NodePath("UI/BuilderUI")
+U_UI = NodePath("UI/upgradeUI")
 
 [node name="Pausable" type="Node2D" parent="." unique_id=915926353]
 
@@ -31,3 +33,6 @@ visible = false
 visible = false
 offset_left = 1106.0
 offset_right = 1295.0
+
+[node name="upgradeUI" parent="UI" unique_id=1097589587 instance=ExtResource("7_bdhmt")]
+visible = false

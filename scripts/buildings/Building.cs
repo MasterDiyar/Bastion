@@ -69,6 +69,7 @@ public partial class Building : StaticBody2D, IDamagable
     {
         _textSetted = true;
         GameManager.Instance.Game.B_UI.SetText(this);
+        GameManager.Instance.Game.U_UI.SetBuilding(this);
     }
 
     public override void _MouseExit()

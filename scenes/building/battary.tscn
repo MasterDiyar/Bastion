@@ -70,6 +70,7 @@ script = ExtResource("2_iung4")
 CapacityEnergy = 500.0
 BatteryTexture = NodePath("Battary")
 Stats = SubResource("Resource_mlx1s")
+BuildingFlag = 8
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]

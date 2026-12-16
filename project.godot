@@ -22,6 +22,7 @@ GameManager="*uid://btlorhpo8uh1e"
 ResourceManager="*uid://cybaw22f466vy"
 EnergyManager="*uid://471ynt6rkebm"
 GlobalUpgrades="*uid://cm2qwbeu81rmo"
+Heated="*uid://6xxc71ms0888"
 
 [display]
 

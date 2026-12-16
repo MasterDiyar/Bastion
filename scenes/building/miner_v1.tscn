@@ -41,6 +41,7 @@ shader_parameter/color = Color(0, 0, 0, 1)
 script = ExtResource("2_ltqoo")
 MineTimer = NodePath("Timer")
 Stats = SubResource("Resource_ltqoo")
+BuildingFlag = 4
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]

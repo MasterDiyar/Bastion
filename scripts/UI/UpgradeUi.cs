@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using Generations.scripts.buildings;
 using Generations.scripts.UI;
 using Generations.scripts.world;
 
@@ -90,4 +91,12 @@ public partial class UpgradeUi : Control
 	}
 
 	private void OnResourceChanged(ResourceType type, float amount) => RefreshAffordable();
+
+
+	public void SetBuilding(Building building)
+	{
+		if (Heated.Instance.BuildingUpgrade.TryGetValue(building.BuildingFlag, out BuildingUpgradeResource value)) {
+			SetUpgrade(value);
+		}
+	}
 }

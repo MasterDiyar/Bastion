@@ -62,6 +62,7 @@ WoodPowerMultiplier = 0.6
 heatTexture = NodePath("FurnaceNakal")
 smokeParticles2D = NodePath("CPUParticles2D")
 Stats = SubResource("Resource_bdhmt")
+BuildingFlag = 7
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]
