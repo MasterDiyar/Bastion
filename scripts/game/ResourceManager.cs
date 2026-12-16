@@ -7,14 +7,14 @@ using Generations.scripts.world;
 public partial class ResourceManager : Node, IManager
 {
 	public static ResourceManager Instance;
-	
+
 	public Dictionary<ResourceType, float> Resources = new(){
 		{ ResourceType.Copper, 0}, { ResourceType.Iron, 0},
 		{ ResourceType.Wood, 0}, { ResourceType.Coal , 0},
 		{ ResourceType.Silicon, 0}, { ResourceType.Processors, 0},
 		{ ResourceType.Steel , 0}, { ResourceType.Food, 0}
 	};
-	
+
 	public Dictionary<ResourceType, float> DefaultOutput = new(){
 		{ ResourceType.Copper, 8}, { ResourceType.Iron, 4},
 		{ ResourceType.Wood, 12}, { ResourceType.Coal , 10},
@@ -22,11 +22,10 @@ public partial class ResourceManager : Node, IManager
 		{ ResourceType.Steel , 0}, { ResourceType.Food, 20}
 	};
 
-
 	public int HumanCount = 0;
 	public int InWork = 0;
-	
-	public override void _EnterTree()
+
+	public override void _Ready()
 	{
 		if (Instance == null)
 			Instance = this;
@@ -45,10 +44,42 @@ public partial class ResourceManager : Node, IManager
 	public void RemoveResource(ResourceType type, float amount)
 	{
 		Resources[type] -= amount;
+		EmitSignalResourceChanged(type, Resources[type]); // раньше не было — UI не видел трату
 	}
 
 	public bool CanConsumeResource(ResourceType type, float amount) => Resources[type] >= amount;
-	
+
+	/// <summary>Хватает ли ресурсов на всю стоимость. Одинаковые типы в массиве суммируются.</summary>
+	public bool CanAfford(ResourceCost[] costs)
+	{
+		if (costs == null || costs.Length == 0) return true;
+
+		foreach (var (type, amount) in Sum(costs))
+			if (!CanConsumeResource(type, amount))
+				return false;
+		return true;
+	}
+
+	/// <summary>Списать стоимость, если хватает. Либо всё, либо ничего.</summary>
+	public bool TrySpend(ResourceCost[] costs)
+	{
+		if (!CanAfford(costs)) return false;
+		if (costs == null) return true;
+
+		foreach (var (type, amount) in Sum(costs))
+			RemoveResource(type, amount);
+		return true;
+	}
+
+	private static Dictionary<ResourceType, float> Sum(ResourceCost[] costs)
+	{
+		var total = new Dictionary<ResourceType, float>();
+		foreach (var c in costs) {
+			if (c == null || c.Amount <= 0) continue;
+			total[c.Type] = total.GetValueOrDefault(c.Type) + c.Amount;
+		}
+		return total;
+	}
 
 	public void Reset()
 	{
