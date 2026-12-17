@@ -4,7 +4,7 @@ using Generations.scripts.buildings;
 using Generations.scripts.UI;
 using Generations.scripts.world;
 
-public partial class UpgradeUi : Control
+public partial class BuildingPanel : Control
 {
 	/// <summary>Улучшение куплено: ресурсы уже списаны.</summary>
 	[Signal] public delegate void UpgradePurchasedEventHandler(Building building, ButtonResource upgrade);

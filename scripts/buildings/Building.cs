@@ -19,8 +19,28 @@ public partial class Building : StaticBody2D, IDamagable
 
     [Export] public int PopToWork;
     [Export] public int PopOnWork = 0;
+
+    public float MaxHp { get; private set; }
+    public float Hp { get; private set; }
+    public float HpRatio => MaxHp > 0 ? Hp / MaxHp : 0f;
+    private float _shield;
+    /// <summary>Доля поглощаемого урона: 0 — нет защиты, 0.25 — режет 25% урона.</summary>
+    public float Shield
+    {
+        get => _shield;
+        set
+        {
+            float clamped = Mathf.Clamp(value, 0f, MaxShield);
+            if (Mathf.IsEqualApprox(clamped, _shield)) return;
+            _shield = clamped;
+            EmitSignalShieldChanged(_shield);
+        }
+    }
     
     public virtual BuildingUpgradeResource Upgrades => Stats?.Upgrades;
+    
+    public const float MaxShield = 0.9f;
+    public const float MinDamage = 1f;
     
     public virtual float TotalEnergyConsumption => EnergyConsumptionRate * GlobalUpgrades.Instance.TotalEnergyConsumptionModifier;
     
@@ -31,7 +51,7 @@ public partial class Building : StaticBody2D, IDamagable
     public float PowerSatisfaction { get; set; } = 1f;
     public bool IsPowered => PowerSatisfaction > 0.999f;
 
-    public bool IsWorking = true;
+    public bool IsWorking = true, IsDead = false;
 
     public override void _Ready()
     {
@@ -42,6 +62,8 @@ public partial class Building : StaticBody2D, IDamagable
         EnergyConsumptionRate = Stats.EnergyConsumptionRate;
         Diode = Stats.Diode;
         PopToWork = Stats.PopToWork;
+        MaxHp = Stats.Hp;
+        Hp = Stats.Hp;
         InputPickable = true;
     
         foreach (var child in GetChildren()) {
@@ -78,6 +100,50 @@ public partial class Building : StaticBody2D, IDamagable
 
     public virtual void TakeDamage(float damage)
     {
-        
+        if (IsDead || damage <= 0f) return;
+
+        // Процентная защита + минимальный урон.
+        // Min(MinDamage, damage): слабый удар (0.3) не превращается в 1.
+        float final = Mathf.Max(damage * (1f - Shield), Mathf.Min(MinDamage, damage));
+        SetHp(Hp - final);
+
+        if (Hp <= 0f)
+            OnDeathFunc();
     }
+
+    public virtual void Regenerate(float amount)
+    {
+        if (IsDead || amount <= 0f || Hp >= MaxHp) return;
+
+        SetHp(Hp + amount);
+        if (Hp >= MaxHp)
+            EmitSignalOnRegenerated(); // восстановилось полностью
+    }
+
+    /// <summary>Изменить максимум HP (например, улучшением).</summary>
+    public void SetMaxHp(float value, bool keepRatio = true)
+    {
+        float ratio = HpRatio;
+        MaxHp = Mathf.Max(value, 1f);
+        SetHp(keepRatio ? MaxHp * ratio : Hp);
+    }
+
+    private void SetHp(float value)
+    {
+        Hp = Mathf.Clamp(value, 0f, MaxHp);
+        EmitSignalHealthChanged(Hp, MaxHp);
+    }
+
+    public virtual void OnDeathFunc()
+    {
+        IsDead = true;
+        EmitSignalOnDeath();
+        QueueFree();
+    }
+    
+    [Signal] public delegate void OnDeathEventHandler();
+    [Signal] public delegate void OnRegeneratedEventHandler();
+    [Signal] public delegate void HealthChangedEventHandler(float hp, float maxHp);
+    [Signal] public delegate void ShieldChangedEventHandler(float shield);
+    
 }

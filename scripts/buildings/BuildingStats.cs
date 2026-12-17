@@ -9,6 +9,7 @@ public partial class BuildingStats : Resource
     [Export] public int PopAdd;
     [Export] public float EnergyConsumptionRate;
     [Export] public float EnergyProductionRate;
+    [Export] public float Hp;
     
     [Export] public int PopToWork;
     

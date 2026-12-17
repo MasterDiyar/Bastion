@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cltsokqyspwhk"]
 
-[ext_resource type="Script" uid="uid://3ie5h17u0wr0" path="res://scripts/UI/UpgradeUi.cs" id="1_a5oe3"]
+[ext_resource type="Script" uid="uid://3ie5h17u0wr0" path="res://scripts/UI/BuildingPanel.cs" id="1_a5oe3"]
 
-[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "ButtonContainer")]
+[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,45 +11,46 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_a5oe3")
-NameLabel = NodePath("TextureRect/Name")
-DescriptionLabel = NodePath("TextureRect/Description")
-ButtonContainer = NodePath("Panel/GridContainer")
+NameLabel = NodePath("Panel/VBoxContainer/TextureRect/Name")
+DescriptionLabel = NodePath("Panel/VBoxContainer/TextureRect/Description")
 
 [node name="Panel" type="Panel" parent="." unique_id=389108132]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -271.0
+offset_top = -341.0
 offset_right = 548.0
 grow_vertical = 0
 
-[node name="GridContainer" type="GridContainer" parent="Panel" unique_id=2076132279]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1245268024]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-columns = 3
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=750844742]
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer" unique_id=750844742]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.79
+
+[node name="Name" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=1402254777]
+layout_mode = 0
+offset_right = 265.0
+offset_bottom = 35.0
+
+[node name="Description" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=1132446735]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -409.0
-offset_right = 290.0
-offset_bottom = -270.0
+offset_top = -77.0
+offset_right = 547.0
 grow_vertical = 0
 
-[node name="Name" type="Label" parent="TextureRect" unique_id=1402254777]
-layout_mode = 0
-offset_right = 244.0
-offset_bottom = 48.0
-
-[node name="Description" type="Label" parent="TextureRect" unique_id=1132446735]
-layout_mode = 0
-offset_top = 49.0
-offset_right = 244.0
-offset_bottom = 164.0
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer" unique_id=2076132279]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
