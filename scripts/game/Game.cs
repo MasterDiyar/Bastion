@@ -5,8 +5,7 @@ public partial class Game : Node2D
 {
     [Export] public CanvasLayer UI;
     [Export] public Node2D Pausable;
-    [Export] public BuildDescript B_UI;
-    [Export] public UpgradeUi U_UI;
+    [Export] public UpgradeUi BuildingPanel;
     private GameManager game;
     public World World;
     public override void _Ready()

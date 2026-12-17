@@ -20,6 +20,8 @@ public partial class Building : StaticBody2D, IDamagable
     [Export] public int PopToWork;
     [Export] public int PopOnWork = 0;
     
+    public virtual BuildingUpgradeResource Upgrades => Stats?.Upgrades;
+    
     public virtual float TotalEnergyConsumption => EnergyConsumptionRate * GlobalUpgrades.Instance.TotalEnergyConsumptionModifier;
     
     /// <summary>Сколько энергии в секунду здание хочет прямо сейчас. Менеджер читает это каждый тик.</summary>
@@ -30,7 +32,6 @@ public partial class Building : StaticBody2D, IDamagable
     public bool IsPowered => PowerSatisfaction > 0.999f;
 
     public bool IsWorking = true;
-    private bool _textSetted = false;
 
     public override void _Ready()
     {
@@ -67,15 +68,7 @@ public partial class Building : StaticBody2D, IDamagable
 
     public virtual void OnPress(Viewport viewport, InputEvent @event, int shapeIdx)
     {
-        _textSetted = true;
-        GameManager.Instance.Game.B_UI.SetText(this);
-        GameManager.Instance.Game.U_UI.SetBuilding(this);
-    }
-
-    public override void _MouseExit()
-    {
-        if (_textSetted)
-            GameManager.Instance.Game.B_UI.Clear();
+        GameManager.Instance.Game.BuildingPanel.Select(this);
     }
 
     public override void _Process(double delta)

@@ -7,41 +7,103 @@ using Generations.scripts.world;
 public partial class UpgradeUi : Control
 {
 	/// <summary>Улучшение куплено: ресурсы уже списаны.</summary>
-	[Signal] public delegate void UpgradePurchasedEventHandler(ButtonResource upgrade);
+	[Signal] public delegate void UpgradePurchasedEventHandler(Building building, ButtonResource upgrade);
 
 	/// <summary>Нажали, но ресурсов не хватило.</summary>
-	[Signal] public delegate void UpgradeFailedEventHandler(ButtonResource upgrade);
+	[Signal] public delegate void UpgradeFailedEventHandler(Building building, ButtonResource upgrade);
 
-	/// <summary>Куда класть кнопки (HBoxContainer / GridContainer). Если не задан — в сам UpgradeUi.</summary>
+	/// <summary>Выбрали другое здание или сняли выбор (building может быть null).</summary>
+	[Signal] public delegate void SelectionChangedEventHandler(Building building);
+
+	[ExportGroup("Description")]
+	[Export] public Label NameLabel;
+	[Export] public Label DescriptionLabel;
+
+	[ExportGroup("Upgrades")]
 	[Export] public Container ButtonContainer;
 	[Export] public int InitialButtons = 5;
 
-	private readonly List<UpgradeButton> _buttons = [];
-	private BuildingUpgradeResource _current;
+	/// <summary>Прятать всю панель, когда ничего не выбрано.</summary>
+	[ExportGroup("")]
+	[Export] public bool HideWhenEmpty = true;
 
-	public BuildingUpgradeResource Current => _current;
+	public Building Selected { get; private set; }
+
+	private readonly List<UpgradeButton> _buttons = [];
 
 	public override void _Ready()
 	{
 		for (int i = 0; i < InitialButtons; i++)
 			CreateButton().Clear();
 
-		// Когда ресурсы меняются — обновляем, какие кнопки доступны
 		ResourceManager.Instance.ResourceChanged += OnResourceChanged;
+		Deselect();
 	}
 
 	public override void _ExitTree()
 	{
 		if (ResourceManager.Instance != null)
 			ResourceManager.Instance.ResourceChanged -= OnResourceChanged;
+		UnhookSelected();
 	}
 
-	public void SetUpgrade(BuildingUpgradeResource upgrade)
+	public override void _UnhandledInput(InputEvent @event)
 	{
-		_current = upgrade;
-		var list = upgrade?.resource ?? [];
+		if (Selected != null && @event.IsActionPressed("ui_cancel")) {
+			Deselect();
+			GetViewport().SetInputAsHandled();
+		}
+	}
 
-		// Не хватает кнопок — досоздаём
+	public void Select(Building building)
+	{
+		if (building == null || !IsInstanceValid(building)) {
+			Deselect();
+			return;
+		}
+		if (building == Selected) return;
+
+		UnhookSelected();
+		Selected = building;
+		Selected.TreeExiting += OnSelectedExiting;
+
+		NameLabel.Text = building.BuildingName;
+		DescriptionLabel.Text = building.BuildingDescription;
+		ShowUpgrades(building.Upgrades);
+
+		if (HideWhenEmpty) Visible = true;
+		EmitSignalSelectionChanged(building);
+	}
+
+	public void Deselect()
+	{
+		UnhookSelected();
+		Selected = null;
+
+		NameLabel.Text = "";
+		DescriptionLabel.Text = "";
+		ShowUpgrades(null);
+
+		if (HideWhenEmpty) Visible = false;
+		EmitSignalSelectionChanged(null);
+	}
+
+	private void UnhookSelected()
+	{
+		if (Selected == null || !IsInstanceValid(Selected)) return;
+
+		Selected.TreeExiting -= OnSelectedExiting;
+
+		if (Selected is Shooter s)
+			s.MayDraw = false;
+	}
+
+	private void OnSelectedExiting() => Deselect();
+
+	private void ShowUpgrades(BuildingUpgradeResource upgrades)
+	{
+		var list = upgrades?.Upgrades ?? [];
+
 		while (_buttons.Count < list.Length)
 			CreateButton();
 
@@ -56,11 +118,7 @@ public partial class UpgradeUi : Control
 	private UpgradeButton CreateButton()
 	{
 		var button = new UpgradeButton();
-		// Подписываемся ОДИН раз при создании. Кнопка сама знает своё улучшение,
-		// поэтому при переиспользовании ничего переподписывать не надо.
 		button.Pressed += () => OnButtonPressed(button);
-
-		// Раньше кнопки не добавлялись в дерево — поэтому их не было видно
 		(ButtonContainer ?? (Node)this).AddChild(button);
 		_buttons.Add(button);
 		return button;
@@ -69,18 +127,17 @@ public partial class UpgradeUi : Control
 	private void OnButtonPressed(UpgradeButton button)
 	{
 		var upgrade = button.Upgrade;
-		if (upgrade == null) return;
+		if (upgrade == null || Selected == null) return;
 
 		if (!ResourceManager.Instance.TrySpend(upgrade.Cost)) {
-			EmitSignalUpgradeFailed(upgrade);
+			EmitSignalUpgradeFailed(Selected, upgrade);
 			return;
 		}
 
-		EmitSignalUpgradePurchased(upgrade);
+		EmitSignalUpgradePurchased(Selected, upgrade);
 		RefreshAffordable();
 	}
 
-	/// <summary>Кнопки, на которые не хватает ресурсов, делаем неактивными.</summary>
 	private void RefreshAffordable()
 	{
 		var rm = ResourceManager.Instance;
@@ -91,12 +148,4 @@ public partial class UpgradeUi : Control
 	}
 
 	private void OnResourceChanged(ResourceType type, float amount) => RefreshAffordable();
-
-
-	public void SetBuilding(Building building)
-	{
-		if (Heated.Instance.BuildingUpgrade.TryGetValue(building.BuildingFlag, out BuildingUpgradeResource value)) {
-			SetUpgrade(value);
-		}
-	}
 }

@@ -1,25 +1,21 @@
 [gd_scene format=3 uid="uid://dpbm2joto0jbv"]
 
 [ext_resource type="Script" uid="uid://b45c5vrm2mgfp" path="res://scripts/game/Game.cs" id="1_7h61r"]
-[ext_resource type="PackedScene" uid="uid://c0rvbnxwxe638" path="res://scenes/ui/BuildDescript.tscn" id="2_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://dx51r0ewlfqpk" path="res://scenes/ui/starter.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://t63sqo12qbk8" path="res://scenes/ui/building_picker.tscn" id="4_kelw5"]
 [ext_resource type="PackedScene" uid="uid://c3ki742yyrcmx" path="res://scenes/ui/resouce_ui.tscn" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://ddmbep4wupbv4" path="res://scenes/ui/energy_ui.tscn" id="6_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://cltsokqyspwhk" path="res://scenes/ui/upgrade_ui.tscn" id="7_bdhmt"]
 
-[node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "B_UI", "U_UI")]
+[node name="Game" type="Node2D" unique_id=1328661864 node_paths=PackedStringArray("UI", "Pausable", "BuildingPanel")]
 script = ExtResource("1_7h61r")
 UI = NodePath("UI")
 Pausable = NodePath("Pausable")
-B_UI = NodePath("UI/BuilderUI")
-U_UI = NodePath("UI/upgradeUI")
+BuildingPanel = NodePath("UI/upgradeUI")
 
 [node name="Pausable" type="Node2D" parent="." unique_id=915926353]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=843139676]
-
-[node name="BuilderUI" parent="UI" unique_id=409473281 instance=ExtResource("2_0sr1o")]
 
 [node name="Starter" parent="UI" unique_id=310876096 instance=ExtResource("3_0sr1o")]
 

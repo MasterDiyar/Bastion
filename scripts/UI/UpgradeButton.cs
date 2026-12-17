@@ -11,11 +11,11 @@ public partial class UpgradeButton : Button
 
     public UpgradeButton()
     {
-        // Раньше TextureRect создавался снаружи, но в поле не записывался → NullReferenceException
         TextureRect = new TextureRect {
-            MouseFilter = MouseFilterEnum.Ignore, // чтобы не перехватывал клики у кнопки
+            MouseFilter = MouseFilterEnum.Ignore,
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            
         };
         TextureRect.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(TextureRect);

@@ -3,5 +3,5 @@
 [GlobalClass]
 public partial class BuildingUpgradeResource : Resource
 {
-    [Export] public ButtonResource[] resource = [];
+    [Export] public ButtonResource[] Upgrades = [];
 }

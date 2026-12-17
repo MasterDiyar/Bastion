@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3ie5h17u0wr0" path="res://scripts/UI/UpgradeUi.cs" id="1_a5oe3"]
 
-[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("ButtonContainer")]
+[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "ButtonContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +11,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_a5oe3")
+NameLabel = NodePath("TextureRect/Name")
+DescriptionLabel = NodePath("TextureRect/Description")
 ButtonContainer = NodePath("Panel/GridContainer")
 
 [node name="Panel" type="Panel" parent="." unique_id=389108132]
@@ -30,3 +32,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 3
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=750844742]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -409.0
+offset_right = 290.0
+offset_bottom = -270.0
+grow_vertical = 0
+
+[node name="Name" type="Label" parent="TextureRect" unique_id=1402254777]
+layout_mode = 0
+offset_right = 244.0
+offset_bottom = 48.0
+
+[node name="Description" type="Label" parent="TextureRect" unique_id=1132446735]
+layout_mode = 0
+offset_top = 49.0
+offset_right = 244.0
+offset_bottom = 164.0

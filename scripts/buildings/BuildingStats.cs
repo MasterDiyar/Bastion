@@ -13,4 +13,6 @@ public partial class BuildingStats : Resource
     [Export] public int PopToWork;
     
     [Export] public Color Diode = Colors.White;
+    
+    [Export] public BuildingUpgradeResource Upgrades;
 }
