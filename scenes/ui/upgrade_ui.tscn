@@ -7,7 +7,7 @@
 atlas = ExtResource("2_mki6m")
 region = Rect2(32, 96, 32, 32)
 
-[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "HpLine", "ShieldLabel", "ButtonContainer")]
+[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "HpLine", "ShieldLabel", "ProgressBar", "ButtonContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +20,7 @@ NameLabel = NodePath("Panel/VBoxContainer/TextureRect/Name")
 DescriptionLabel = NodePath("Panel/VBoxContainer/TextureRect/Description")
 HpLine = NodePath("Panel/VBoxContainer/TextureRect/HP + Shild/Line2D")
 ShieldLabel = NodePath("Panel/VBoxContainer/TextureRect/HP + Shild")
+ProgressBar = NodePath("Panel/VBoxContainer/TextureRect/HP + Shild/progreaa")
 ButtonContainer = NodePath("Panel/VBoxContainer/GridContainer")
 LockTexture = SubResource("AtlasTexture_mcwrb")
 
@@ -29,7 +30,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_top = -341.0
-offset_right = 548.0
+offset_right = 451.0
 grow_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1245268024]
@@ -59,9 +60,16 @@ offset_top = -40.0
 offset_right = 167.0
 offset_bottom = -2.0
 grow_vertical = 2
+text = "zash:
+hp:"
 
 [node name="Line2D" type="Line2D" parent="Panel/VBoxContainer/TextureRect/HP + Shild" unique_id=473823373]
-position = Vector2(163.09094, 26.889343)
+position = Vector2(89, 40)
+default_color = Color(0.96636194, 0, 0.119300015, 1)
+
+[node name="progreaa" type="Line2D" parent="Panel/VBoxContainer/TextureRect/HP + Shild" unique_id=1706851141]
+position = Vector2(89, 13)
+default_color = Color(0.96636194, 0, 0.119300015, 1)
 
 [node name="Description" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=1132446735]
 layout_mode = 1

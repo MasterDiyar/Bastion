@@ -3,23 +3,23 @@ using System;
 using Generations.scripts.buildings;
 using Generations.scripts.world;
 
-public partial class Miner : Building
+public partial class Miner : Building, IHasProgress
 {
+	[Export] private bool IsEnergized = true;
 	public override float TotalEnergyConsumption => base.TotalEnergyConsumption * GlobalUpgrades.Instance.MinerEnergyConsumptionModifier;
-	[Export] private Timer MineTimer;
 	ResourceManager _manager;
 	World _world;
 	public ResourceType Type;
 	private float _count;
 
+	public float Progress => _progress/MineTime;
+	public float MineTime = 8;
+	
+	private float _progress = 0;
+
 	public override void _Ready()
 	{
 		base._Ready();
-		
-		
-		MineTimer.Timeout += OnTimeout;
-		MineTimer.WaitTime = 8;
-		MineTimer.Start();
 		
 		_manager = ResourceManager.Instance;
 		_world = GameManager.Instance.Game.World;
@@ -32,9 +32,18 @@ public partial class Miner : Building
 		_count = _manager.DefaultOutput[Type];
 	}
 
+	public override void _Process(double delta)
+	{
+		if (IsEnergized) 
+			if (PowerSatisfaction <= 0.01f) return;
+		_progress += (float)delta;
+		if (_progress >= MineTime) 
+			OnTimeout();
+	}
+
 	private void OnTimeout()
 	{
-		if (PowerSatisfaction <= 0.01f) return;
+		_progress = 0;
 
 		var count = _count * GlobalUpgrades.Instance.ResourceGainModifier * PowerSatisfaction;
 		_manager.AddResource(Type, count);

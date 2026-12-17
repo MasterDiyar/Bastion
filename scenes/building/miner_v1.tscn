@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bindv6mf1fvmg" path="res://scripts/UI/ButtonResource.cs" id="4_d4qlh"]
 [ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="5_ltqoo"]
 [ext_resource type="Script" uid="uid://c3fstjbs0kjpx" path="res://scripts/buildings/BuildingUpgradeResource.cs" id="5_wuo32"]
+[ext_resource type="Texture2D" uid="uid://ci1raci3pivag" path="res://assets/buildings/base_drill_top.png" id="11_wuo32"]
 
 [sub_resource type="Resource" id="Resource_mcwrb"]
 script = ExtResource("3_d4qlh")
@@ -90,24 +91,23 @@ void fragment() {
 shader = SubResource("Shader_13o3g")
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="Core" unique_id=983005958 node_paths=PackedStringArray("MineTimer") instance=ExtResource("1_2w5ie")]
+[node name="Core" unique_id=983005958 instance=ExtResource("1_2w5ie")]
 script = ExtResource("2_ltqoo")
-MineTimer = NodePath("Timer")
+IsEnergized = true
 Stats = SubResource("Resource_ltqoo")
 BuildingFlag = 4
 Diode = Color(1, 1, 1, 1)
 
 [node name="BaseA" parent="." index="1" unique_id=1834060608]
 material = SubResource("ShaderMaterial_n2w65")
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_ltqoo")
 
 [node name="Drill" type="Sprite2D" parent="." index="2" unique_id=2012153370]
-scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_1cqhc")
 
 [node name="Rotator" parent="Drill" index="0" unique_id=1727062340 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("5_ltqoo")]
 node_to_rotate = NodePath("..")
 RotateSpeed = 2.0
 
-[node name="Timer" type="Timer" parent="." index="3" unique_id=874189495]
+[node name="BaseDrillTop" type="Sprite2D" parent="." index="3" unique_id=1635167350]
+texture = ExtResource("11_wuo32")

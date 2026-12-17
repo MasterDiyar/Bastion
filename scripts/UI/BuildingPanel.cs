@@ -21,7 +21,7 @@ public partial class BuildingPanel : Control
 	[Export] public float HpLineMaxLength = 80f;
 	[Export] public Label ShieldLabel;
 
-	[ExportGroup("Улучшения")]
+	[ExportGroup("Улучшения")] [Export] public Line2D ProgressBar;
 	[Export] public Container ButtonContainer;
 	[Export] public int InitialButtons = 5;
 	[Export] public Vector2 ButtonSize = new(48, 48);
@@ -34,6 +34,7 @@ public partial class BuildingPanel : Control
 
 	private readonly List<UpgradeButton> _buttons = [];
 
+	private float _shield=0, _hp=0;
 	public override void _Ready()
 	{
 		for (int i = 0; i < InitialButtons; i++)
@@ -43,6 +44,12 @@ public partial class BuildingPanel : Control
 			HpLine.ClearPoints();
 			HpLine.AddPoint(Vector2.Zero);
 			HpLine.AddPoint(new Vector2(HpLineMaxLength, 0));
+		}
+		if (ProgressBar != null) {
+			ProgressBar.ClearPoints();
+			ProgressBar.AddPoint(Vector2.Zero);
+			ProgressBar.AddPoint(Vector2.Zero);
+			ProgressBar.Visible = false;
 		}
 
 		ResourceManager.Instance.ResourceChanged += OnResourceChanged;
@@ -80,7 +87,7 @@ public partial class BuildingPanel : Control
 
 		NameLabel.Text = building.BuildingName;
 		DescriptionLabel.Text = building.BuildingDescription;
-		UpdateHp(building.HpRatio);
+		UpdateHp(building.HpRatio, building.Hp);
 		UpdateShield(building.Shield);
 		ShowUpgrades(building.Upgrades);
 
@@ -95,12 +102,21 @@ public partial class BuildingPanel : Control
 
 		NameLabel.Text = "";
 		DescriptionLabel.Text = "";
-		UpdateHp(0f);
+		UpdateHp(0f, 0);
+		_hp = 0;
+		_shield = 0;
 		if (ShieldLabel != null) ShieldLabel.Text = "";
 		ShowUpgrades(null);
+		
+		if (Selected is IHasProgress initialProgress)
+			SetProgressLine(initialProgress.Progress, true);
+		else
+			SetProgressLine(0f, false);
 
 		if (HideWhenEmpty) Visible = false;
 		EmitSignalSelectionChanged(null);
+		
+		
 	}
 
 	private void UnhookSelected()
@@ -119,21 +135,23 @@ public partial class BuildingPanel : Control
 
 
 	private void OnHealthChanged(float hp, float maxHp) =>
-		UpdateHp(maxHp > 0 ? hp / maxHp : 0f);
+		UpdateHp(maxHp > 0 ? hp / maxHp : 0f, hp);
 
 	private void OnShieldChanged(float shield) => UpdateShield(shield);
 
-	private void UpdateHp(float ratio)
+	private void UpdateHp(float ratio, float current = 0f)
 	{
 		if (HpLine == null || HpLine.GetPointCount() < 2) return;
 		float length = HpLineMaxLength * Mathf.Clamp(ratio, 0f, 1f);
 		HpLine.SetPointPosition(1, new Vector2(length, 0));
+		_hp = current;
+		ShieldLabel.Text = $"Защита: {_shield* 100f:0}% \nХП:{_hp}";
 	}
 
 	private void UpdateShield(float shield)
 	{
-		if (ShieldLabel == null) return;
-		ShieldLabel.Text = $"Защита: {shield * 100f:0}%";
+		_shield = shield;
+		ShieldLabel.Text = $"Защита: {_shield * 100f:0}% \nХП:{_hp}";
 	}
 
 	// ---------- Улучшения ----------
@@ -204,6 +222,31 @@ public partial class BuildingPanel : Control
 			b.Disabled = b.IsMaxed || b.IsLocked ||
 			             !rm.CanAfford(b.Upgrade.Cost, b.Upgrade.GetCostMultiplier(b.Level));
 		}
+	}
+	
+	public override void _Process(double delta)
+	{
+		if (!Visible || Selected == null || !IsInstanceValid(Selected)) {
+			SetProgressLine(0f, false);
+			return;
+		}
+
+		if (Selected is IHasProgress progressSource) {
+			SetProgressLine(progressSource.Progress, true);
+		} else {
+			SetProgressLine(0f, false);
+		}
+	}
+
+	private void SetProgressLine(float ratio, bool show)
+	{
+		if (ProgressBar == null) return;
+
+		ProgressBar.Visible = show;
+		if (!show || ProgressBar.GetPointCount() < 2) return;
+
+		float length = HpLineMaxLength * Mathf.Clamp(ratio, 0f, 1f);
+		ProgressBar.SetPointPosition(1, new Vector2(length, 0));
 	}
 
 	private void OnResourceChanged(ResourceType type, float amount) => RefreshAffordable();

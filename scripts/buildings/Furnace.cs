@@ -2,7 +2,7 @@ using Godot;
 using Generations.scripts.buildings;
 using Generations.scripts.world;
 
-public partial class Furnace : Building, IEnergyProducer
+public partial class Furnace : Building, IEnergyProducer, IHasProgress
 {
 	[Export] public float MaxPower = 50f;              
 	[Export] public float CoalBurnTime = 5f;         
@@ -17,11 +17,23 @@ public partial class Furnace : Building, IEnergyProducer
 	public ResourceType CurrentFuel { get; private set; } = ResourceType.Null;
 	public bool IsBurning => _burnLeft > 0;
 
+	private float _currentBurnDuration;
 	private float _burnLeft; 
+	public float Progress
+	{
+		get
+		{
+			if (_burnLeft <= 0f || _currentBurnDuration <= 0.0001f)
+				return 0f;
+
+			float remainingRatio = Mathf.Clamp(_burnLeft / _currentBurnDuration, 0f, 1f);
+			return remainingRatio; // или: return 1f - remainingRatio;
+		}
+	}
 
 	public override void _Ready()
 	{
-		base._Ready(); // раньше не вызывался: Stats не загружались, здание не регистрировалось
+		base._Ready(); 
 	}
 
 	public float Produce(float requested, float delta)
@@ -62,6 +74,7 @@ public partial class Furnace : Building, IEnergyProducer
 			rm.RemoveResource(ResourceType.Coal, 1);
 			CurrentFuel = ResourceType.Coal;
 			_burnLeft += CoalBurnTime;
+			_currentBurnDuration = CoalBurnTime;
 			return true;
 		}
 
@@ -69,11 +82,13 @@ public partial class Furnace : Building, IEnergyProducer
 			rm.RemoveResource(ResourceType.Wood, 1);
 			CurrentFuel = ResourceType.Wood;
 			_burnLeft += WoodBurnTime;
+			_currentBurnDuration = WoodBurnTime;
 			return true;
 		}
 
 		CurrentFuel = ResourceType.Null;
 		_burnLeft = 0;
+		_currentBurnDuration = 0;
 		return false;
 	}
 }
