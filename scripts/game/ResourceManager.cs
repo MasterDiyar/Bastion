@@ -50,33 +50,33 @@ public partial class ResourceManager : Node, IManager
 	public bool CanConsumeResource(ResourceType type, float amount) => Resources[type] >= amount;
 
 	/// <summary>Хватает ли ресурсов на всю стоимость. Одинаковые типы в массиве суммируются.</summary>
-	public bool CanAfford(ResourceCost[] costs)
+	public bool CanAfford(ResourceCost[] costs, float multiplier = 1f)
 	{
 		if (costs == null || costs.Length == 0) return true;
 
-		foreach (var (type, amount) in Sum(costs))
+		foreach (var (type, amount) in Sum(costs, multiplier))
 			if (!CanConsumeResource(type, amount))
 				return false;
 		return true;
 	}
 
 	/// <summary>Списать стоимость, если хватает. Либо всё, либо ничего.</summary>
-	public bool TrySpend(ResourceCost[] costs)
+	public bool TrySpend(ResourceCost[] costs, float multiplier = 1f)
 	{
-		if (!CanAfford(costs)) return false;
+		if (!CanAfford(costs, multiplier)) return false;
 		if (costs == null) return true;
 
-		foreach (var (type, amount) in Sum(costs))
+		foreach (var (type, amount) in Sum(costs, multiplier))
 			RemoveResource(type, amount);
 		return true;
 	}
 
-	private static Dictionary<ResourceType, float> Sum(ResourceCost[] costs)
+	private static Dictionary<ResourceType, float> Sum(ResourceCost[] costs, float multiplier = 1f)
 	{
 		var total = new Dictionary<ResourceType, float>();
 		foreach (var c in costs) {
 			if (c == null || c.Amount <= 0) continue;
-			total[c.Type] = total.GetValueOrDefault(c.Type) + c.Amount;
+			total[c.Type] = total.GetValueOrDefault(c.Type) + ButtonResource.ScaleAmount(c.Amount, multiplier);
 		}
 		return total;
 	}

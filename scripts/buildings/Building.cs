@@ -1,4 +1,5 @@
-﻿using Generations.scripts.unit;
+﻿using System.Collections.Generic;
+using Generations.scripts.unit;
 using Godot;
 
 namespace Generations.scripts.buildings;
@@ -38,6 +39,27 @@ public partial class Building : StaticBody2D, IDamagable
     }
     
     public virtual BuildingUpgradeResource Upgrades => Stats?.Upgrades;
+    private readonly Dictionary<string, int> _upgradeLevels = new();
+    
+    public int GetUpgradeLevel(ButtonResource upgrade) =>
+        upgrade?.Id != null ? _upgradeLevels.GetValueOrDefault(upgrade.Id) : 0;
+    
+    public bool IsUpgradeUnlocked(ButtonResource upgrade)
+    {
+        if (upgrade == null || !upgrade.HasRequirement) return true;
+        return _upgradeLevels.GetValueOrDefault(upgrade.RequiredUpgradeId) >= upgrade.RequiredLevel;
+    }
+    
+    public int IncreaseUpgradeLevel(ButtonResource upgrade)
+    {
+        if (string.IsNullOrEmpty(upgrade?.Id)) {
+            GD.PushWarning($"У улучшения нет Id ({upgrade?.ResourcePath}) - уровень не сохранится");
+            return 0;
+        }
+        int level = GetUpgradeLevel(upgrade) + 1;
+        _upgradeLevels[upgrade.Id] = level;
+        return level;
+    }
     
     public const float MaxShield = 0.9f;
     public const float MinDamage = 1f;
@@ -91,11 +113,6 @@ public partial class Building : StaticBody2D, IDamagable
     public virtual void OnPress(Viewport viewport, InputEvent @event, int shapeIdx)
     {
         GameManager.Instance.Game.BuildingPanel.Select(this);
-    }
-
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
     }
 
     public virtual void TakeDamage(float damage)

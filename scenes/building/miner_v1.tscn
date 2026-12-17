@@ -3,17 +3,70 @@
 [ext_resource type="PackedScene" uid="uid://d33olyy5iyf07" path="res://scenes/building/core.tscn" id="1_2w5ie"]
 [ext_resource type="Script" uid="uid://cvj6g50cchk38" path="res://scripts/buildings/BuildingStats.cs" id="2_1cqhc"]
 [ext_resource type="Script" uid="uid://ck2gj0ncpey83" path="res://scripts/buildings/Miner.cs" id="2_ltqoo"]
+[ext_resource type="Script" uid="uid://crhwiqdwvbw8w" path="res://scripts/world/ResourceCost.cs" id="3_d4qlh"]
+[ext_resource type="Texture2D" uid="uid://ppie5fer3dem" path="res://assets/ui/ui_icons.png" id="3_f1wrk"]
 [ext_resource type="Texture2D" uid="uid://cr53iw4508mh3" path="res://assets/buildings/base_drill.png" id="3_ltqoo"]
 [ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="4_1cqhc"]
+[ext_resource type="Script" uid="uid://bindv6mf1fvmg" path="res://scripts/UI/ButtonResource.cs" id="4_d4qlh"]
 [ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="5_ltqoo"]
+[ext_resource type="Script" uid="uid://c3fstjbs0kjpx" path="res://scripts/buildings/BuildingUpgradeResource.cs" id="5_wuo32"]
+
+[sub_resource type="Resource" id="Resource_mcwrb"]
+script = ExtResource("3_d4qlh")
+Amount = 5.0
+metadata/_custom_type_script = "uid://crhwiqdwvbw8w"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hdy0"]
+atlas = ExtResource("3_f1wrk")
+region = Rect2(80, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_mki6m"]
+script = ExtResource("4_d4qlh")
+Id = "cavear"
+highButtonTexture = SubResource("AtlasTexture_3hdy0")
+ToolTipText = "adds +10% to mining speed"
+Cost = [SubResource("Resource_mcwrb")]
+metadata/_custom_type_script = "uid://bindv6mf1fvmg"
+
+[sub_resource type="Resource" id="Resource_d4qlh"]
+script = ExtResource("3_d4qlh")
+Type = 3
+Amount = 7.0
+metadata/_custom_type_script = "uid://crhwiqdwvbw8w"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuo32"]
+atlas = ExtResource("3_f1wrk")
+region = Rect2(128, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcwrb"]
+atlas = ExtResource("3_f1wrk")
+region = Rect2(112, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_wuo32"]
+script = ExtResource("4_d4qlh")
+Id = "savee"
+highButtonTexture = SubResource("AtlasTexture_wuo32")
+midButtonTexture = SubResource("AtlasTexture_mcwrb")
+Cost = [SubResource("Resource_d4qlh")]
+CostMultiplier = 3.0
+RequiredUpgradeId = "cavear"
+RequiredLevel = 3
+metadata/_custom_type_script = "uid://bindv6mf1fvmg"
+
+[sub_resource type="Resource" id="Resource_a5oe3"]
+script = ExtResource("5_wuo32")
+Upgrades = [SubResource("Resource_mki6m"), SubResource("Resource_wuo32")]
+metadata/_custom_type_script = "uid://c3fstjbs0kjpx"
 
 [sub_resource type="Resource" id="Resource_ltqoo"]
 script = ExtResource("2_1cqhc")
 BuildingName = "miner v1"
 BuildingDescription = "basic miner with diamond surface"
 EnergyConsumptionRate = 40.0
+Hp = 80.0
 PopToWork = 3
 Diode = Color(1, 0.34509805, 0.09411765, 1)
+Upgrades = SubResource("Resource_a5oe3")
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
 
 [sub_resource type="Shader" id="Shader_13o3g"]

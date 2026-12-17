@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://cltsokqyspwhk"]
 
 [ext_resource type="Script" uid="uid://3ie5h17u0wr0" path="res://scripts/UI/BuildingPanel.cs" id="1_a5oe3"]
+[ext_resource type="Texture2D" uid="uid://ppie5fer3dem" path="res://assets/ui/ui_icons.png" id="2_mki6m"]
 
-[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcwrb"]
+atlas = ExtResource("2_mki6m")
+region = Rect2(32, 96, 32, 32)
+
+[node name="upgradeUI" type="Control" unique_id=1097589587 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "HpLine", "ShieldLabel", "ButtonContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,6 +18,10 @@ mouse_filter = 2
 script = ExtResource("1_a5oe3")
 NameLabel = NodePath("Panel/VBoxContainer/TextureRect/Name")
 DescriptionLabel = NodePath("Panel/VBoxContainer/TextureRect/Description")
+HpLine = NodePath("Panel/VBoxContainer/TextureRect/HP + Shild/Line2D")
+ShieldLabel = NodePath("Panel/VBoxContainer/TextureRect/HP + Shild")
+ButtonContainer = NodePath("Panel/VBoxContainer/GridContainer")
+LockTexture = SubResource("AtlasTexture_mcwrb")
 
 [node name="Panel" type="Panel" parent="." unique_id=389108132]
 layout_mode = 1
@@ -40,6 +49,19 @@ size_flags_stretch_ratio = 0.79
 layout_mode = 0
 offset_right = 265.0
 offset_bottom = 35.0
+
+[node name="HP + Shild" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=2128955291]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 167.0
+offset_bottom = -2.0
+grow_vertical = 2
+
+[node name="Line2D" type="Line2D" parent="Panel/VBoxContainer/TextureRect/HP + Shild" unique_id=473823373]
+position = Vector2(163.09094, 26.889343)
 
 [node name="Description" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=1132446735]
 layout_mode = 1
