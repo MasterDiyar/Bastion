@@ -134,10 +134,9 @@ public partial class Building : StaticBody2D, IDamagable
 
         SetHp(Hp + amount);
         if (Hp >= MaxHp)
-            EmitSignalOnRegenerated(); // восстановилось полностью
+            EmitSignalOnRegenerated();
     }
 
-    /// <summary>Изменить максимум HP (например, улучшением).</summary>
     public void SetMaxHp(float value, bool keepRatio = true)
     {
         float ratio = HpRatio;

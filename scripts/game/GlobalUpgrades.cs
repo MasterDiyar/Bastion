@@ -11,7 +11,7 @@ public partial class GlobalUpgrades : Node, IManager
 	public float MiningSpeedModifier = 1f;
 	public float ResourceGainModifier = 1f;
 	public float MinerEnergyConsumptionModifier = 1f;
-	
+	public float MinerMaxCapacityModifier = 5f;
 	
 	
 	public override void _EnterTree()
