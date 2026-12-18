@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://1tvqmghtekmn"]
 
 [ext_resource type="Script" uid="uid://bw15xaxcypujk" path="res://scripts/unit/ResourceDrone.cs" id="1_gfxtg"]
-[ext_resource type="Texture2D" uid="uid://bkimq17kwmgug" path="res://assets/buildings/base_c.png" id="1_n0l5s"]
 [ext_resource type="Script" uid="uid://3u6ourt8sqth" path="res://scripts/unit/UnitStats.cs" id="2_3pmhu"]
-[ext_resource type="Texture2D" uid="uid://x2x2cnlnipyx" path="res://assets/buildings/drill.png" id="2_gfxtg"]
-[ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="3_3pmhu"]
+[ext_resource type="Texture2D" uid="uid://brngjjjrvkaj3" path="res://assets/buildings/san_drone3.png" id="3_mnss2"]
+[ext_resource type="Texture2D" uid="uid://ce4mybx26710p" path="res://assets/buildings/wind.png" id="4_axnh6"]
+[ext_resource type="Texture2D" uid="uid://bmf4jrh75bf0m" path="res://assets/buildings/san_drone4.png" id="4_gitd2"]
+[ext_resource type="Texture2D" uid="uid://gj3dketx2ene" path="res://assets/buildings/san_drone5.png" id="5_axnh6"]
+[ext_resource type="Texture2D" uid="uid://b7sjlwn2oj58j" path="res://assets/buildings/san_drone2.png" id="6_gmmk7"]
 
 [sub_resource type="Resource" id="Resource_3pmhu"]
 script = ExtResource("2_3pmhu")
@@ -13,11 +15,77 @@ metadata/_custom_type_script = "uid://3u6ourt8sqth"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fshpy"]
 
-[node name="ResourceDrone" type="Area2D" unique_id=219248945 node_paths=PackedStringArray("droneSprite", "Shadow")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmmk7"]
+atlas = ExtResource("4_axnh6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkd6d"]
+atlas = ExtResource("4_axnh6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhtsh"]
+atlas = ExtResource("4_axnh6")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yaos"]
+atlas = ExtResource("4_axnh6")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d2te"]
+atlas = ExtResource("4_axnh6")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grgi1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmmk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkd6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhtsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yaos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1d2te")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sdmle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mnss2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gitd2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_axnh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gmmk7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="ResourceDrone" type="Area2D" unique_id=219248945 node_paths=PackedStringArray("droneSprite", "smoke1", "smoke2", "Shadow")]
 z_index = 2
+texture_filter = 3
 script = ExtResource("1_gfxtg")
 Stats = SubResource("Resource_3pmhu")
-droneSprite = NodePath("BaseC")
+droneSprite = NodePath("AnimatedSprite2D")
+smoke1 = NodePath("SubViewport/AnimatedSprite2D3")
+smoke2 = NodePath("AnimatedSprite2D2")
 Shadow = NodePath("SubViewport")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=170553681]
@@ -29,84 +97,20 @@ position = Vector2(-30, 40)
 scale = Vector2(1.2, 1.2)
 clear_margin = 0.0
 
-[node name="Ten" type="Sprite2D" parent="SubViewport" unique_id=1261542070]
+[node name="SanDrone3" type="Sprite2D" parent="SubViewport" unique_id=1324335380]
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("3_mnss2")
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="SubViewport" unique_id=1454655355]
+scale = Vector2(0.8333333, 0.8333333)
+sprite_frames = SubResource("SpriteFrames_grgi1")
+frame_progress = 0.15858959
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=221713684]
+sprite_frames = SubResource("SpriteFrames_grgi1")
+frame_progress = 0.6809992
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1411358696]
 texture_filter = 3
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_n0l5s")
-
-[node name="Drill" type="Sprite2D" parent="SubViewport/Ten" unique_id=535359450]
-position = Vector2(-24, 24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="SubViewport/Ten/Drill" unique_id=2098950077 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill2" type="Sprite2D" parent="SubViewport/Ten" unique_id=1504372096]
-position = Vector2(24, 24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="SubViewport/Ten/Drill2" unique_id=174778006 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill3" type="Sprite2D" parent="SubViewport/Ten" unique_id=1958592236]
-position = Vector2(-24, -24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="SubViewport/Ten/Drill3" unique_id=638533739 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill4" type="Sprite2D" parent="SubViewport/Ten" unique_id=1889624807]
-position = Vector2(24, -24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="SubViewport/Ten/Drill4" unique_id=1496139885 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="BaseC" type="Sprite2D" parent="." unique_id=1244959101]
-texture_filter = 3
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_n0l5s")
-
-[node name="Drill" type="Sprite2D" parent="BaseC" unique_id=1607982188]
-position = Vector2(-24, 24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="BaseC/Drill" unique_id=1727062340 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill2" type="Sprite2D" parent="BaseC" unique_id=31586875]
-position = Vector2(24, 24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="BaseC/Drill2" unique_id=1215587757 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill3" type="Sprite2D" parent="BaseC" unique_id=1339903397]
-position = Vector2(-24, -24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="BaseC/Drill3" unique_id=1876954849 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
-
-[node name="Drill4" type="Sprite2D" parent="BaseC" unique_id=775469766]
-position = Vector2(24, -24)
-scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("2_gfxtg")
-
-[node name="Rotator" parent="BaseC/Drill4" unique_id=1642715526 node_paths=PackedStringArray("node_to_rotate") instance=ExtResource("3_3pmhu")]
-node_to_rotate = NodePath("..")
-RotateSpeed = 10.0
+sprite_frames = SubResource("SpriteFrames_sdmle")
+frame_progress = 0.56116635

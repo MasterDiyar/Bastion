@@ -6,7 +6,7 @@ using Generations.scripts.world;
 public partial class ResourceDrone : Area2D
 {
 	[Export] public UnitStats Stats;
-	[Export] public Sprite2D droneSprite;
+	[Export] public AnimatedSprite2D droneSprite, smoke1, smoke2;
 	[Export] public Node2D Shadow;
 
 	private Vector2 movePos = Vector2.Zero;
@@ -80,6 +80,9 @@ public partial class ResourceDrone : Area2D
 
 	public override void _Ready()
 	{
+		droneSprite.Play("default");
+		smoke1.Play("default");
+		smoke2.Play("default");
 		_manager = ResourceManager.Instance;
 		if (BindPos == Vector2.Zero)
 			BindPos = GlobalPosition;

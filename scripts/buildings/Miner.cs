@@ -60,7 +60,5 @@ public partial class Miner : Building, IHasProgress
 		_progress = 0;
 		if(_mined >= GlobalUpgrades.Instance.MinerMaxCapacityModifier * _count) return;
 		_mined += _count * GlobalUpgrades.Instance.ResourceGainModifier * PowerSatisfaction;
-		
-		
 	}
 }
