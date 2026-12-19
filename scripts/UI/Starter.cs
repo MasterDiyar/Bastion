@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Generations.scripts.buildings;
 
 public partial class Starter : Control
 {
@@ -7,7 +8,6 @@ public partial class Starter : Control
 	[Export] public Button StartButton;
 	int pickedLevel = 0;
 	[Export] public PackedScene World1;
-	[Export] public PackedScene CoreM1;
 	public override void _Ready()
 	{
 		StartButton.Pressed += StartButtonOnPressed;
@@ -15,18 +15,18 @@ public partial class Starter : Control
 
 	private void StartButtonOnPressed()
 	{
-		Node2D world;
+		World world;
 		switch (LevelPicker.Selected)
 		{
 			case 0:
-				world = World1.Instantiate<Node2D>();
+				world = World1.Instantiate<World>();
 				GameManager.Instance.Pausable.AddChild(world);
-				world.AddChild(CoreM1.Instantiate());
+				world.AddBuilding(Buildings.CoreM1, Vector2.Zero);
 				break;
 			case 1:
-				world = World1.Instantiate<Node2D>();
+				world = World1.Instantiate<World>();
 				GameManager.Instance.Pausable.AddChild(world);
-				world.AddChild(CoreM1.Instantiate());
+				world.AddBuilding(Buildings.CoreM1, Vector2.One * 256);
 				break;
 		}
 		

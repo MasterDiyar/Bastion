@@ -64,7 +64,7 @@ script = ExtResource("2_1cqhc")
 BuildingName = "miner v1"
 BuildingDescription = "basic miner with diamond surface"
 EnergyConsumptionRate = 40.0
-Hp = 80.0
+Hp = 2000.0
 PopToWork = 3
 Diode = Color(1, 0.34509805, 0.09411765, 1)
 Upgrades = SubResource("Resource_a5oe3")
@@ -91,7 +91,7 @@ void fragment() {
 shader = SubResource("Shader_13o3g")
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="Core" unique_id=983005958 instance=ExtResource("1_2w5ie")]
+[node name="Drill" unique_id=983005958 instance=ExtResource("1_2w5ie")]
 script = ExtResource("2_ltqoo")
 IsEnergized = true
 Stats = SubResource("Resource_ltqoo")

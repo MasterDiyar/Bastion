@@ -9,6 +9,7 @@
 script = ExtResource("3_iung4")
 BuildingName = "Little Battery"
 BuildingDescription = "just saves energy"
+Hp = 800.0
 Diode = Color(2.5027991e-06, 0, 0.71482325, 1)
 metadata/_custom_type_script = "uid://cvj6g50cchk38"
 
@@ -67,7 +68,7 @@ shader_parameter/progress = 0
 
 [node name="Core" unique_id=983005958 node_paths=PackedStringArray("BatteryTexture") instance=ExtResource("1_mlx1s")]
 script = ExtResource("2_iung4")
-CapacityEnergy = 500.0
+CapacityEnergy = 550.0
 BatteryTexture = NodePath("Battary")
 Stats = SubResource("Resource_mlx1s")
 BuildingFlag = 8

@@ -118,9 +118,8 @@ public partial class ResourceDrone : Area2D
 			if (droneSprite != null) {
 				droneSprite.Rotation = Mathf.LerpAngle(droneSprite.Rotation, angle, 0.2f);
 				Position += Vector2.FromAngle(droneSprite.Rotation) * Speed * (float)delta;
-			}else {
+			}else 
 				Position += Vector2.FromAngle(angle) * Speed * (float)delta;
-			}
 
 			float progress = 1f - Mathf.Clamp(dist / Mathf.Max(_startDistance, 0.001f), 0f, 1f);
 			UpdateShadow(progress);
@@ -169,15 +168,12 @@ public partial class ResourceDrone : Area2D
 
 	private void CleanupMiners()
 	{
-		for (int i = _miners.Count - 1; i >= 0; i--)
-		{
+		for (int i = _miners.Count - 1; i >= 0; i--) {
 			var m = _miners[i];
-			if (m == null || !GodotObject.IsInstanceValid(m) || !m.IsInsideTree())
-			{
-				_miners.RemoveAt(i);
-				if (i < _minerIndex)
-					_minerIndex = Mathf.Max(0, _minerIndex - 1);
-			}
+			if (m != null && GodotObject.IsInstanceValid(m) && m.IsInsideTree()) continue;
+			_miners.RemoveAt(i);
+			if (i < _minerIndex)
+				_minerIndex = Mathf.Max(0, _minerIndex - 1);
 		}
 	}
 
@@ -188,11 +184,9 @@ public partial class ResourceDrone : Area2D
 
 	private void UpdateShadow(float progress)
 	{
-		if (Shadow == null)
-			return;
+		if (Shadow == null) return;
 
 		float t = Mathf.Clamp(progress, 0f, 1f);
-
 		if (droneSprite != null)
 			Shadow.Rotation = droneSprite.Rotation;
 
@@ -201,13 +195,10 @@ public partial class ResourceDrone : Area2D
 		Vector2 offsetDir = Vector2.FromAngle(ShadowAngle);
 		float currentRadius = Mathf.Lerp(ShadowMaxOffset, 0f, t);
 
-		if (Shadow.GetParent() == this)
-		{
+		if (Shadow.GetParent() == this) {
 			Vector2 basePos = droneSprite != null ? droneSprite.Position : Vector2.Zero;
 			Shadow.Position = basePos + offsetDir * currentRadius;
-		}
-		else
-		{
+		}else {
 			Vector2 baseGlobalPos = droneSprite != null ? droneSprite.GlobalPosition : GlobalPosition;
 			Shadow.GlobalPosition = baseGlobalPos + offsetDir * currentRadius;
 		}
@@ -215,25 +206,18 @@ public partial class ResourceDrone : Area2D
 
 	public void SearchCore()
 	{	
-		bool found = false;
 		float bestDist = 0f;
 
 		Vector2I indexPos = new Vector2I((int)movePos.X / 64, (int)movePos.Y / 64), pos = Vector2I.Zero;
 		float distance = 0;
-		foreach (var (key, val) in GameManager.Instance.Game.World.IdGrid)
-		{
-			if (val is Buildings.CoreL1 or Buildings.CoreM1 or Buildings.CoreM2 or Buildings.CoreM3)
-			{
-				if (distance == 0 || distance > indexPos.DistanceTo(key))
-				{
-					distance = indexPos.DistanceTo(key);
-					pos = key;
-				}
-			}
+		foreach (var (key, val) in GameManager.Instance.Game.World.IdGrid) {
+			if (val is not (Buildings.CoreL1 or Buildings.CoreM1 or Buildings.CoreM2 or Buildings.CoreM3)) continue;
+			if (distance != 0 && !(distance > indexPos.DistanceTo(key))) continue;
+			distance = indexPos.DistanceTo(key);
+			pos = key;
 		}
 
 		movePos = pos * 64;
 		ResetShadowLegDistance();
-		GD.Print($"[Drone] found={found}, pos={pos}, movePos={movePos}, global={GlobalPosition}");
 	}
 }

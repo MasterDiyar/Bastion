@@ -15,6 +15,7 @@ script = ExtResource("3_j2jdj")
 BuildingName = "shooter Corvux"
 BuildingDescription = "shootan kak cockan"
 EnergyConsumptionRate = 20.0
+Hp = 560.0
 PopToWork = 3
 Diode = Color(1, 0, 0, 1)
 metadata/_custom_type_script = "uid://cvj6g50cchk38"

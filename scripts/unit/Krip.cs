@@ -22,7 +22,7 @@ public partial class Krip : Unit
 		var angle = dist.Angle();
 		
 		if (dist.Length() < AttackRadius) return;
-		Velocity = Vector2.FromAngle(angle) * Speed * dt;
+		Velocity = Vector2.FromAngle(angle) * Speed;
 		Rotation = angle;
 
 		MoveAndSlide();

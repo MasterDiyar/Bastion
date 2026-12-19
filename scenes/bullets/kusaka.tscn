@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ds5ty7mh3mhvg"]
+
+[ext_resource type="Texture2D" uid="uid://bbwjf00csjmyl" path="res://assets/buildings/bite.png" id="1_e8ehn"]
+[ext_resource type="Script" uid="uid://ca778mguw2v13" path="res://scripts/bullets/Bullet.cs" id="1_i4ksw"]
+[ext_resource type="Script" uid="uid://bpmcn1v2d2qkj" path="res://scripts/bullets/BulletResource.cs" id="2_a5ls2"]
+
+[sub_resource type="Resource" id="Resource_fshpy"]
+script = ExtResource("2_a5ls2")
+Damage = 40.0
+metadata/_custom_type_script = "uid://bpmcn1v2d2qkj"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fshpy"]
+radius = 13.038404
+
+[node name="Kusaka" type="Area2D" unique_id=224923746]
+script = ExtResource("1_i4ksw")
+Resource = SubResource("Resource_fshpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=973801418]
+position = Vector2(6, 1)
+shape = SubResource("CircleShape2D_fshpy")
+
+[node name="Bite" type="Sprite2D" parent="." unique_id=947522480]
+texture_filter = 3
+position = Vector2(10, 0)
+rotation = 1.5707964
+texture = ExtResource("1_e8ehn")

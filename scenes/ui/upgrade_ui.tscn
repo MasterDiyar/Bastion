@@ -64,12 +64,12 @@ text = "zash:
 hp:"
 
 [node name="Line2D" type="Line2D" parent="Panel/VBoxContainer/TextureRect/HP + Shild" unique_id=473823373]
-position = Vector2(89, 40)
+position = Vector2(100, 40)
 default_color = Color(0.96636194, 0, 0.119300015, 1)
 
 [node name="progreaa" type="Line2D" parent="Panel/VBoxContainer/TextureRect/HP + Shild" unique_id=1706851141]
-position = Vector2(89, 13)
-default_color = Color(0.96636194, 0, 0.119300015, 1)
+position = Vector2(100, 13)
+default_color = Color(0.9647059, 1, 0.11764706, 1)
 
 [node name="Description" type="Label" parent="Panel/VBoxContainer/TextureRect" unique_id=1132446735]
 layout_mode = 1

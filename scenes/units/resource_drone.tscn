@@ -98,19 +98,21 @@ scale = Vector2(1.2, 1.2)
 clear_margin = 0.0
 
 [node name="SanDrone3" type="Sprite2D" parent="SubViewport" unique_id=1324335380]
-scale = Vector2(0.8333333, 0.8333333)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_mnss2")
 
 [node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="SubViewport" unique_id=1454655355]
-scale = Vector2(0.8333333, 0.8333333)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_grgi1")
 frame_progress = 0.15858959
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=221713684]
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_grgi1")
 frame_progress = 0.6809992
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1411358696]
 texture_filter = 3
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_sdmle")
 frame_progress = 0.56116635
