@@ -3,7 +3,7 @@ using System;
 using Generations.scripts.buildings;
 using Generations.scripts.world;
 
-public partial class Miner : Building, IHasProgress
+public partial class Miner : Building, IHasProgress, IHasOutput
 {
 	[Export] private bool IsEnergized = true;
 	public override float TotalEnergyConsumption => base.TotalEnergyConsumption * GlobalUpgrades.Instance.MinerEnergyConsumptionModifier;
@@ -12,6 +12,16 @@ public partial class Miner : Building, IHasProgress
 	public ResourceType Type;
 	private float _count, _mined;
 	ResourceDrone _drone;
+
+	public bool CanTake(ResourceType type, float amount)
+	{
+		return _mined > 0;
+	}
+
+	public void Take(ResourceType type, float amount)
+	{
+		//TODO this
+	}
 
 	public float Progress => _progress/MineTime;
 	public float MineTime = 8;
