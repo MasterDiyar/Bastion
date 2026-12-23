@@ -1,8 +1,9 @@
 using Godot;
 using Generations.scripts.buildings;
 using Generations.scripts.world;
+using System.Collections.Generic;
 
-public partial class Furnace : Building, IEnergyProducer, IHasProgress
+public partial class Furnace : Building, IEnergyProducer, IHasProgress, IHasInput
 {
 	[Export] public float MaxPower = 50f;              
 	[Export] public float CoalBurnTime = 5f;         
@@ -11,10 +12,13 @@ public partial class Furnace : Building, IEnergyProducer, IHasProgress
 	[Export] public Sprite2D heatTexture;
 
 	[Export] public CpuParticles2D smokeParticles2D;
+    [Export] public float MaxCapacity 10;
+    
+    Dictionary<ResourceType, float> CurrentFuel = {{ResourceType.Coal, 0},{ResourceType.Wood, 0}};
 	public bool Dispatchable => true;
 
 	/// <summary>Чем сейчас топим (Null — не горит).</summary>
-	public ResourceType CurrentFuel { get; private set; } = ResourceType.Null;
+	//public ResourceType CurrentFuel { get; private set; } = ResourceType.Null;
 	public bool IsBurning => _burnLeft > 0;
 
 	private float _currentBurnDuration;
@@ -68,6 +72,7 @@ public partial class Furnace : Building, IEnergyProducer, IHasProgress
 	/// <summary>Сначала уголь, если его нет — дерево.</summary>
 	private bool TryRefuel()
 	{
+        //TODO full remake.
 		var rm = ResourceManager.Instance;
 
 		if (rm.CanConsumeResource(ResourceType.Coal, 1)) {
@@ -91,4 +96,14 @@ public partial class Furnace : Building, IEnergyProducer, IHasProgress
 		_currentBurnDuration = 0;
 		return false;
 	}
+    
+    public bool CanPut(ResourceType type, float amount)
+    {
+        
+    }
+    
+    public void Put(ResourceType type, float amount)
+    {
+        
+    }
 }
