@@ -109,7 +109,6 @@ frame_progress = 0.15858959
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=221713684]
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_grgi1")
-frame_progress = 0.6809992
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1411358696]
 texture_filter = 3
