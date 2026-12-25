@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dauxyouw2vqc1"]
+
+[ext_resource type="Script" uid="uid://b0vuf433j2m51" path="res://scripts/UI/DroneUi.cs" id="1_3wmpf"]
+[ext_resource type="FontFile" uid="uid://dvqdp5bcgqxqt" path="res://assets/font/Lora-VariableFont_wght.ttf" id="1_6ff77"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q8nfo"]
+font = ExtResource("1_6ff77")
+font_size = 20
+
+[node name="DroneUI" type="ColorRect" unique_id=2116200733]
+texture_filter = 3
+offset_right = 230.0
+offset_bottom = 133.0
+color = Color(0.21568628, 0.27058825, 0.21568628, 0.7529412)
+script = ExtResource("1_3wmpf")
+
+[node name="Label" type="Label" parent="." unique_id=1431906336]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 4.0
+offset_right = 47.0
+offset_bottom = 27.0
+text = "in: 0/2
+out: 0/2"
+label_settings = SubResource("LabelSettings_q8nfo")

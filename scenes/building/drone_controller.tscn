@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://evmc4ed0o34x"]
 
-[ext_resource type="Texture2D" uid="uid://by2yecn00kccr" path="res://assets/buildings/base_a.png" id="1_awyvh"]
 [ext_resource type="Script" uid="uid://cdhu6g0mops5f" path="res://scripts/buildings/DroneControllerBuilding.cs" id="1_fs460"]
 [ext_resource type="Texture2D" uid="uid://cthum7aqpnsct" path="res://assets/buildings/taryelka.png" id="2_fs460"]
+[ext_resource type="Texture2D" uid="uid://dy11u1g063nbg" path="res://assets/buildings/base_d.png" id="2_n213e"]
 [ext_resource type="PackedScene" uid="uid://75skmuiaq7qg" path="res://scenes/misc/rotator.tscn" id="3_n213e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdmle"]
@@ -15,7 +15,7 @@ script = ExtResource("1_fs460")
 shape = SubResource("RectangleShape2D_sdmle")
 
 [node name="BaseA" type="Sprite2D" parent="." unique_id=2088336218]
-texture = ExtResource("1_awyvh")
+texture = ExtResource("2_n213e")
 
 [node name="Taryelka" type="Sprite2D" parent="." unique_id=2090973319]
 texture = ExtResource("2_fs460")
