@@ -56,7 +56,6 @@ public partial class EnergyUI : Button
 
     private void LateReady()
     {
-        // Метод, а не лямбда: лямбду потом не отписать
         GameManager.Instance.Game.OnEnterWorld += OnEnterWorld;
     }
 
